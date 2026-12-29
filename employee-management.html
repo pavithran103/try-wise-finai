@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRY WISE | FinAI — Employee Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin-dashboard.css" />
+  <link rel="stylesheet" href="employee-management.css" />
+</head>
+<body class="employees-page">
+  <!-- Luxury Black-Gold Marble Outer Frame + Subtle Floating Elements -->
+  <div class="marble-frame" aria-hidden="true">
+    <img src="assets/marble-waves-bg.jpg" alt="" class="marble-frame-img" />
+    <div class="marble-frame-tint"></div>
+    <div class="ambient-floats">
+      <span class="float-orb orb-1"></span>
+      <span class="float-orb orb-2"></span>
+      <span class="float-orb orb-3"></span>
+      <span class="float-orb orb-4"></span>
+      <span class="float-orb orb-5"></span>
+      <span class="float-orb orb-6"></span>
+      <span class="float-spark spark-1"></span>
+      <span class="float-spark spark-2"></span>
+      <span class="float-spark spark-3"></span>
+      <span class="float-spark spark-4"></span>
+      <span class="float-spark spark-5"></span>
+      <span class="float-spark spark-6"></span>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Shell -->
+  <div class="portal-shell">
+    <!-- TOP HEADER BAR -->
+    <header class="topbar employees-topbar">
+      <div class="topbar-brand">
+        <img src="assets/tw-crest.jpg" alt="Try Wise Crest" class="brand-crest" />
+        <div class="brand-stack">
+          <div class="brand-wordmark">
+            <span class="w-try">TRY</span>
+            <span class="w-wise">WISE</span>
+            <span class="w-sep">|</span>
+            <span class="w-finai">FinAI</span>
+          </div>
+          <span class="portal-pill">ADMIN / MANAGER PORTAL</span>
+        </div>
+      </div>
+
+      <div class="topbar-heading-stack">
+        <h1 class="page-heading">Employee Management</h1>
+        <p class="page-subhead">Manage team members, roles, and monthly spend limits</p>
+      </div>
+
+      <div class="topbar-search employees-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input
+          id="topEmployeeSearch"
+          type="text"
+          placeholder="Search employees, roles, or IDs..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="topbar-actions">
+        <button id="notifBtn" class="icon-btn notif-btn" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot" aria-hidden="true"></span>
+        </button>
+
+        <div id="profileMenu" class="profile-pill" role="button" tabindex="0" title="Account &amp; Sign Out">
+          <img id="adminAvatar" src="assets/alex-avatar.jpg" alt="Alex V." class="profile-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="profile-avatar-fallback" aria-hidden="true">AV</div>
+          <div class="profile-meta">
+            <span class="profile-name">Alex V.</span>
+            <span class="profile-role">Senior Manager | &bull; Admin</span>
+          </div>
+          <svg class="profile-crown" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 18h18l-1.5-10-4.5 4L12 5l-3 7-4.5-4L3 18zm1 2h16v1.8H4V20z"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- BODY SPLIT: SIDEBAR + MAIN -->
+    <div class="portal-body">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <p class="nav-label">Main Navigation</p>
+          <nav class="nav-list" aria-label="Main Navigation">
+            <button type="button" class="nav-item" data-nav="Dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.2"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.2"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.2"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.2"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Pending Approvals">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15.5 14"></polyline>
+              </svg>
+              <span>Pending Approvals</span>
+              <span class="nav-badge">8</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Project Budgets">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"></path>
+                <path d="M4 10h16"></path>
+                <line x1="8" y1="15" x2="12" y2="15"></line>
+              </svg>
+              <span>Project Budgets</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="AI Cost Audits">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z"></path>
+                <path d="M19 16l.7 2 .3.3 2 .7-2 .7-.3.3-.7 2-.7-2-.3-.3-2-.7 2-.7.3-.3.7-2z"></path>
+              </svg>
+              <span>AI Cost Audits</span>
+            </button>
+
+            <button type="button" class="nav-item is-active" data-nav="Employee Management">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="3.5"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.85"></path>
+                <path d="M16 3.2a3.5 3.5 0 0 1 0 6.6"></path>
+              </svg>
+              <span>Employee Management</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="UPI & Auto-Rules">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 3 21 7 17 11"></polyline>
+                <line x1="3" y1="7" x2="21" y2="7"></line>
+                <polyline points="7 21 3 17 7 13"></polyline>
+                <line x1="21" y1="17" x2="3" y2="17"></line>
+              </svg>
+              <span>UPI &amp; Auto-Rules</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Reports & Export">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+              <span>Reports &amp; Export</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Settings</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button id="switchViewBtn" class="switch-view-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="3.2"></circle>
+              <polyline points="17 8 20 11 17 14"></polyline>
+            </svg>
+            <span>Switch to Employee View</span>
+          </button>
+
+          <button id="demoModeBtn" class="demo-footer" type="button" title="Sign out to login screen">
+            <div class="demo-lock">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+            </div>
+            <div class="demo-text">
+              <span class="demo-title">Demo Admin Mode</span>
+              <span class="demo-sub">Demo Credentials</span>
+            </div>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="employees-main">
+        <!-- Toolbar Tabs + Actions -->
+        <div class="employees-toolbar">
+          <div class="filter-tabs employees-tabs" role="tablist" aria-label="Filter employees">
+            <button type="button" class="filter-tab is-active" data-filter="all">All (12)</button>
+            <button type="button" class="filter-tab" data-filter="active">Active (10)</button>
+            <button type="button" class="filter-tab" data-filter="limit">Limit Reached (2)</button>
+            <button type="button" class="filter-tab" data-filter="inactive">Inactive (0)</button>
+          </div>
+
+          <div class="employees-cta-group">
+            <button id="addEmployeeBtn" class="gold-solid-btn" type="button">+ Add Employee</button>
+            <button id="bulkInviteBtn" class="dark-outline-btn" type="button">Bulk Invite</button>
+          </div>
+        </div>
+
+        <!-- 3 Gold-Framed KPI Cards -->
+        <section class="employees-kpi-grid" aria-label="Employee metrics">
+          <article class="kpi-card emp-kpi">
+            <div class="emp-kpi-head">
+              <div>
+                <span class="kpi-label">Total Employees</span>
+                <p id="kpiTotalEmp" class="kpi-value">12 Active Members</p>
+              </div>
+              <span class="kpi-square-icon sq-gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="3.5"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.85"></path>
+                  <path d="M16 3.2a3.5 3.5 0 0 1 0 6.6"></path>
+                </svg>
+              </span>
+            </div>
+            <p class="kpi-meta">All roles assigned &amp; verified</p>
+          </article>
+
+          <article class="kpi-card emp-kpi">
+            <div class="emp-kpi-head">
+              <div>
+                <span class="kpi-label">Monthly Team Limit</span>
+                <p id="kpiTeamLimit" class="kpi-value">₹1,80,000.00</p>
+              </div>
+              <span class="kpi-square-icon sq-gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 7H5a2 2 0 0 1 0-4h13"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H5"></path>
+                  <circle cx="17" cy="14" r="1.2" fill="currentColor"></circle>
+                </svg>
+              </span>
+            </div>
+            <p class="kpi-meta">Total allocated team spend cap</p>
+          </article>
+
+          <article class="kpi-card emp-kpi">
+            <div class="emp-kpi-head">
+              <div>
+                <span class="kpi-label">Over-Limit Alerts</span>
+                <p id="kpiOverLimit" class="kpi-value val-gold">2 Members</p>
+              </div>
+              <span class="kpi-square-icon sq-coral" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </span>
+            </div>
+            <p class="kpi-meta">Approaching or exceeded limit</p>
+          </article>
+        </section>
+
+        <!-- Employee Directory Card -->
+        <section class="panel-card directory-card">
+          <div class="directory-head">
+            <div class="section-head-inline">
+              <h2 class="section-heading">Employee Directory</h2>
+              <span id="dirTotalLabel" class="section-sub-count">(12 Total)</span>
+            </div>
+
+            <div class="dir-tools">
+              <div class="dir-search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                </svg>
+                <input id="dirSearchInput" type="text" placeholder="Search" autocomplete="off" />
+              </div>
+              <button id="dirFilterBtn" class="dir-filter-btn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" y1="6" x2="20" y2="6"></line>
+                  <line x1="7" y1="12" x2="17" y2="12"></line>
+                  <line x1="10" y1="18" x2="14" y2="18"></line>
+                </svg>
+                <span>Filter</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="dir-table-wrap">
+            <table class="dir-table">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Department / Role</th>
+                  <th>Monthly Spend / Limit</th>
+                  <th>Pending Claims</th>
+                  <th>Status</th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="employeeTableBody">
+                <!-- Populated cleanly via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="dir-pagination">
+            <span id="showingRangeLabel" class="showing-label">Showing 1-4 of 12 Employees</span>
+            <div class="pager-btns">
+              <button id="prevPageBtn" type="button" class="pager-btn">&lt; Previous</button>
+              <button id="nextPageBtn" type="button" class="pager-btn pager-next">Next &gt;</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Ask FinAI Bar -->
+        <form id="askFinAiForm" class="ask-bar">
+          <div class="ask-brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"></path>
+              <path d="M19 16l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6.6-1.7z"></path>
+            </svg>
+            <span>Ask FinAI</span>
+          </div>
+
+          <div class="ask-input-wrap">
+            <input
+              id="askFinAiInput"
+              type="text"
+              placeholder="Show all duplicate claims this week or ask FinAI..."
+              autocomplete="off"
+            />
+            <button id="micBtn" class="ask-mic-btn" type="button" title="Voice query" aria-label="Voice input">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+              </svg>
+            </button>
+          </div>
+
+          <button class="ask-send-btn" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span>Send</span>
+          </button>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card emp-modal-card">
+      <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close">&times;</button>
+      <img src="assets/tw-crest.jpg" alt="" class="modal-crest" />
+      <h3 id="modalTitle" class="modal-title">FinAI Notice</h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-actions">
+        <button id="modalSecondaryBtn" class="modal-btn-sec hidden" type="button">Cancel</button>
+        <button id="modalPrimaryBtn" class="modal-btn-pri" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="employee-management.js"></script>
+</body>
+</html>

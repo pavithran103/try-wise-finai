@@ -1,0 +1,468 @@
+/* =========================================
+   PAY VIA UPI PAGE STYLES
+   (Reuses admin-dashboard.css + employee-dashboard.css)
+========================================= */
+
+.upi-intent-main {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  background: #101012;
+  min-width: 0;
+}
+
+.upi-intent-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* Left Initiate Payment Card */
+.initiate-card {
+  padding: 20px 22px 18px;
+  border-radius: 11px;
+  background: #17171a;
+  border: 1px solid rgba(255, 245, 220, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.init-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+}
+
+.init-sub {
+  font-size: 11.5px;
+  color: #aba69a;
+  margin-top: 3px;
+}
+
+.init-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.init-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.init-field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #dfd9cc;
+}
+
+.init-field input,
+.init-field select {
+  width: 100%;
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 245, 220, 0.13);
+  background: #232327;
+  color: #f6f3eb;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.init-field input:focus,
+.init-field select:focus {
+  border-color: var(--gold-border);
+  box-shadow: 0 0 0 2px rgba(212, 175, 83, 0.14);
+}
+
+.init-field select option {
+  background: #202024;
+  color: #f5f2ea;
+}
+
+.upi-id-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.upi-input-verified {
+  position: relative;
+}
+
+.upi-input-verified input {
+  padding-right: 36px;
+}
+
+.upi-input-verified svg {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: #e4c668;
+  pointer-events: none;
+}
+
+.scan-qr-btn {
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 7px;
+  border: 1px solid rgba(212, 175, 85, 0.56);
+  background: rgba(112, 88, 36, 0.24);
+  color: #f3dc94;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.scan-qr-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.scan-qr-btn:hover {
+  background: rgba(145, 114, 46, 0.42);
+  border-color: var(--gold-bright);
+}
+
+/* AI Detected Category Pill */
+.ai-detected-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 7px;
+  color: #5ee292;
+  background: rgba(30, 118, 68, 0.24);
+  border: 1px solid rgba(56, 201, 118, 0.44);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.ai-detected-pill svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Solid Gold Pay Button */
+.pay-launch-btn {
+  margin-top: auto;
+  width: 100%;
+  height: 46px;
+  border-radius: 8px;
+  border: 1px solid rgba(246, 224, 152, 0.72);
+  background: linear-gradient(90deg, #e0bd5e 0%, #f5df96 52%, #c9a145 100%);
+  color: #17130a;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(212, 175, 85, 0.24);
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.2s ease;
+}
+
+.pay-launch-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 14px 30px rgba(212, 175, 85, 0.34);
+}
+
+.pay-launch-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.launch-helper {
+  text-align: center;
+  font-size: 11px;
+  color: #a9a499;
+  margin-top: -6px;
+}
+
+/* Right Column Stack */
+.upi-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.preview-card,
+.recent-upi-card {
+  padding: 18px 20px;
+  border-radius: 11px;
+  background: #17171a;
+  border: 1px solid rgba(255, 245, 220, 0.1);
+}
+
+.preview-head,
+.recent-upi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.preview-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ready-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #55de8d;
+}
+
+.live-dot-sm {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3dd67d;
+  box-shadow: 0 0 8px rgba(61, 214, 125, 0.8);
+}
+
+.deep-link-str {
+  font-size: 11.5px;
+  color: #b4afa3;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.deep-link-str code {
+  color: #dcd4c0;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 11px;
+}
+
+/* 3-Step Flow Boxes */
+.upi-steps-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 18px 0 16px;
+}
+
+.flow-step {
+  flex: 1;
+  min-height: 68px;
+  padding: 10px 10px;
+  border-radius: 8px;
+  background: #202024;
+  border: 1px solid rgba(255, 245, 220, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+}
+
+.step-num {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f3ce6f;
+}
+
+.step-label {
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: #f0ece2;
+  font-weight: 500;
+}
+
+.flow-connector {
+  position: relative;
+  width: 24px;
+  height: 2px;
+  border-top: 2px dotted rgba(212, 175, 85, 0.48);
+  flex-shrink: 0;
+}
+
+.flow-connector::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ecc65d;
+}
+
+/* txnRef Pill */
+.txn-ref-pill {
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(212, 175, 85, 0.56);
+  background: rgba(112, 88, 36, 0.24);
+  color: #f3d57a;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.invoke-status {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #b4afa3;
+}
+
+.invoke-status svg {
+  width: 14px;
+  height: 14px;
+  color: #b4afa3;
+}
+
+/* Recent UPI Intent Payments */
+.recent-upi-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.view-all-link {
+  border: none;
+  background: transparent;
+  color: #edd074;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.view-all-link:hover {
+  text-decoration: underline;
+}
+
+.recent-upi-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.recent-upi-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 245, 220, 0.06);
+}
+
+.recent-upi-row:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.rupi-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rupi-merchant {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.rupi-note {
+  font-size: 11px;
+  color: #a9a499;
+}
+
+.rupi-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.rupi-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rupi-amt {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.rupi-time {
+  font-size: 10.5px;
+  color: #9e998e;
+}
+
+.upi-st-pill {
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.upi-completed,
+.upi-approved {
+  color: #5ee292;
+  background: rgba(34, 138, 78, 0.22);
+  border: 1px solid rgba(56, 201, 118, 0.42);
+}
+
+.upi-pending {
+  color: #f4c85c;
+  background: rgba(168, 124, 34, 0.24);
+  border: 1px solid rgba(231, 181, 74, 0.46);
+}
+
+/* Responsive */
+@media (max-width: 1140px) {
+  .upi-intent-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .upi-id-row {
+    grid-template-columns: 1fr;
+  }
+
+  .upi-steps-flow {
+    flex-direction: column;
+  }
+
+  .flow-connector {
+    display: none;
+  }
+}

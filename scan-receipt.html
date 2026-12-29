@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRY WISE | FinAI — Scan Receipt (OCR)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin-dashboard.css" />
+  <link rel="stylesheet" href="employee-dashboard.css" />
+  <link rel="stylesheet" href="scan-receipt.css" />
+</head>
+<body class="employee-portal-page scan-receipt-page">
+  <!-- Luxury Black-Gold Marble Outer Frame + Subtle Floating Elements -->
+  <div class="marble-frame" aria-hidden="true">
+    <img src="assets/marble-waves-bg.jpg" alt="" class="marble-frame-img" />
+    <div class="marble-frame-tint"></div>
+    <div class="ambient-floats">
+      <span class="float-orb orb-1"></span>
+      <span class="float-orb orb-2"></span>
+      <span class="float-orb orb-3"></span>
+      <span class="float-orb orb-4"></span>
+      <span class="float-orb orb-5"></span>
+      <span class="float-orb orb-6"></span>
+      <span class="float-spark spark-1"></span>
+      <span class="float-spark spark-2"></span>
+      <span class="float-spark spark-3"></span>
+      <span class="float-spark spark-4"></span>
+      <span class="float-spark spark-5"></span>
+      <span class="float-spark spark-6"></span>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Shell -->
+  <div class="portal-shell">
+    <!-- TOP HEADER BAR -->
+    <header class="topbar emp-topbar">
+      <div class="topbar-brand">
+        <img src="assets/tw-crest.jpg" alt="Try Wise Crest" class="brand-crest" />
+        <div class="brand-stack">
+          <div class="brand-wordmark">
+            <span class="w-try">TRY</span>
+            <span class="w-wise">WISE</span>
+            <span class="w-sep">|</span>
+            <span class="w-finai">FinAI</span>
+          </div>
+          <span class="portal-pill">EMPLOYEE PORTAL</span>
+        </div>
+      </div>
+
+      <div class="topbar-heading-stack">
+        <h1 class="page-heading">Scan Receipt (OCR)</h1>
+        <p class="page-subhead">Upload a bill or snap a photo for AI-powered auto-fill</p>
+      </div>
+
+      <div class="topbar-search emp-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input
+          id="ocrSearchInput"
+          type="text"
+          placeholder="Search claims, receipts, or transactions..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="topbar-actions">
+        <button id="notifBtn" class="icon-btn notif-btn" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot" aria-hidden="true"></span>
+        </button>
+
+        <div id="profileMenu" class="profile-pill emp-profile-pill" role="button" tabindex="0" title="Account &amp; Logout">
+          <div class="emp-avatar-circle" aria-hidden="true">RS</div>
+          <div class="profile-meta">
+            <span class="profile-name">Rahul S.</span>
+            <span class="profile-role">TW-1024</span>
+          </div>
+          <svg class="profile-crown" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 18h18l-1.5-10-4.5 4L12 5l-3 7-4.5-4L3 18zm1 2h16v1.8H4V20z"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- BODY SPLIT: SIDEBAR + MAIN -->
+    <div class="portal-body">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <p class="nav-label">Main Navigation</p>
+          <nav class="nav-list" aria-label="Employee Navigation">
+            <button type="button" class="nav-item" data-nav="Dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.2"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.2"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.2"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.2"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Pay via UPI">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+              <span>Pay via UPI</span>
+            </button>
+
+            <button type="button" class="nav-item is-active" data-nav="Scan Receipt (OCR)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 8V5a1 1 0 0 1 1-1h3"></path>
+                <path d="M16 4h3a1 1 0 0 1 1 1v3"></path>
+                <path d="M20 16v3a1 1 0 0 1-1 1h-3"></path>
+                <path d="M8 20H5a1 1 0 0 1-1-1v-3"></path>
+                <rect x="9" y="8" width="6" height="8" rx="1"></rect>
+              </svg>
+              <span>Scan Receipt (OCR)</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="My Expenses">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+              <span>My Expenses</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Profile & Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Profile &amp; Settings</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Settings</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom emp-sidebar-bottom">
+          <button id="switchAdminBtn" class="emp-footer-link" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 3 21 7 17 11"></polyline>
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <polyline points="7 21 3 17 7 13"></polyline>
+              <line x1="21" y1="17" x2="3" y2="17"></line>
+            </svg>
+            <span>Switch to Admin View</span>
+          </button>
+
+          <button id="logoutBtn" class="emp-footer-link" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Logout</span>
+          </button>
+
+          <p class="demo-emp-note">Demo Employee Mode &bull; ID: TW-1024</p>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="ocr-main">
+        <div class="ocr-grid">
+          <!-- LEFT: UPLOAD / CAPTURE RECEIPT -->
+          <article class="panel-card ocr-left-card">
+            <div>
+              <h2 class="ocr-card-title">Upload / Capture Receipt</h2>
+              <p class="ocr-card-sub">Upload receipt image or document to scan</p>
+            </div>
+
+            <!-- Drag & Drop Zone -->
+            <div id="dropZone" class="ocr-dropzone">
+              <input id="receiptFileInput" type="file" accept="image/*,.pdf" hidden />
+              <div class="drop-cam-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21v-6a3 3 0 0 1 3-3h6"></path>
+                  <path d="M43 12h6a3 3 0 0 1 3 3v6"></path>
+                  <path d="M52 43v6a3 3 0 0 1-3 3h-6"></path>
+                  <path d="M21 52h-6a3 3 0 0 1-3-3v-6"></path>
+                  <path d="M20 26h4l2.5-3h11L40 26h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V28a2 2 0 0 1 2-2z"></path>
+                  <circle cx="32" cy="34" r="5"></circle>
+                </svg>
+              </div>
+              <p class="drop-hint">Drag &amp; drop receipt image (JPG, PNG, PDF)</p>
+
+              <div class="drop-btns">
+                <button id="takePhotoBtn" class="drop-btn-gold" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  <span>Take Photo</span>
+                </button>
+                <button id="browseFilesBtn" class="drop-btn-outline" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <span>Browse Files</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Receipt Preview Card -->
+            <div class="preview-box">
+              <div class="preview-box-head">
+                <span class="preview-box-title">Receipt Preview</span>
+                <span id="ocrConfidencePill" class="ocr-ready-pill">AI OCR Ready &bull; 98% Confidence</span>
+              </div>
+
+              <div id="previewStage" class="preview-stage">
+                <!-- Sample Thermal Receipt (replaced if user uploads a real image) -->
+                <div id="sampleReceipt" class="thermal-receipt">
+                  <div class="rcpt-brand">SARAVANA BHAVAN</div>
+                  <div class="rcpt-addr">140, North Usman Road, T. Nagar<br />Chennai - 600017</div>
+                  <div class="rcpt-scan-frame">
+                    <div class="rcpt-meta">
+                      <span>Bill #SB-4021</span>
+                      <span>Dec 27, 2026</span>
+                    </div>
+                    <div class="rcpt-line"><span>Mini Tiffin x2</span><span>520.00</span></div>
+                    <div class="rcpt-line"><span>Ghee Roast Dosa x2</span><span>380.00</span></div>
+                    <div class="rcpt-line"><span>Filter Coffee x4</span><span>200.00</span></div>
+                    <div class="rcpt-line"><span>GST (5%) &amp; Pack</span><span>150.00</span></div>
+                    <div class="rcpt-total"><span>Total</span><strong>₹1,250.00</strong></div>
+                  </div>
+                  <div class="rcpt-foot">Thank you! Visit again.</div>
+                </div>
+
+                <img id="uploadedPreviewImg" class="uploaded-preview-img hidden" alt="Uploaded receipt preview" />
+                <div id="scanBeam" class="scan-beam hidden" aria-hidden="true"></div>
+              </div>
+
+              <p id="previewFileCaption" class="preview-caption">saravana_bhavan_bill_27dec.jpg &bull; 240 KB</p>
+            </div>
+          </article>
+
+          <!-- RIGHT: AI EXTRACTED DETAILS -->
+          <article class="panel-card ocr-right-card">
+            <div>
+              <h2 class="ocr-card-title">AI Extracted Details</h2>
+              <p class="ocr-card-sub">Review and edit information recognized by AI OCR</p>
+            </div>
+
+            <form id="ocrClaimForm" class="extracted-form" novalidate>
+              <div class="ext-field">
+                <label for="extMerchant">Merchant / Vendor</label>
+                <input id="extMerchant" type="text" value="Saravana Bhavan" />
+              </div>
+
+              <div class="ext-field">
+                <label for="extDate">Date</label>
+                <input id="extDate" type="text" value="Dec 27, 2026" />
+              </div>
+
+              <div class="ext-field">
+                <label for="extAmount">Total Amount (₹)</label>
+                <input id="extAmount" type="text" value="₹1,250.00" />
+              </div>
+
+              <div class="ext-field">
+                <label for="extCategory">Auto-Category</label>
+                <div class="select-with-badge">
+                  <select id="extCategory">
+                    <option value="Food & Dining">Food &amp; Dining</option>
+                    <option value="Travel & Transport">Travel &amp; Transport</option>
+                    <option value="Cloud & SaaS">Cloud &amp; SaaS</option>
+                    <option value="Office Supplies">Office Supplies</option>
+                  </select>
+                  <span id="aiMatchBadge" class="inline-ai-badge">AI 98% Match</span>
+                </div>
+              </div>
+
+              <div class="ext-field">
+                <label for="extProject">Project / Cost Center</label>
+                <select id="extProject">
+                  <option value="Project Apollo">Project Apollo</option>
+                  <option value="Project Orion">Project Orion</option>
+                  <option value="Project Titan">Project Titan</option>
+                  <option value="Client Operations">Client Operations</option>
+                </select>
+              </div>
+
+              <div class="ext-field">
+                <label for="extNotes">Notes</label>
+                <input id="extNotes" type="text" value="Client Lunch" />
+              </div>
+
+              <div class="ocr-form-actions">
+                <button id="clearRetakeBtn" class="clear-btn" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                  </svg>
+                  <span>Clear / Retake</span>
+                </button>
+
+                <button type="submit" class="submit-claim-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="8.5 12.2 11 14.8 15.8 9.6"></polyline>
+                  </svg>
+                  <span>Submit Claim &rarr;</span>
+                </button>
+              </div>
+            </form>
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card emp-dash-modal">
+      <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close">&times;</button>
+      <img src="assets/tw-crest.jpg" alt="" class="modal-crest" />
+      <h3 id="modalTitle" class="modal-title">FinAI Notice</h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-actions">
+        <button id="modalSecondaryBtn" class="modal-btn-sec hidden" type="button">Cancel</button>
+        <button id="modalPrimaryBtn" class="modal-btn-pri" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scan-receipt.js"></script>
+</body>
+</html>

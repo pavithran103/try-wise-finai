@@ -1,0 +1,48 @@
+/* =========================================
+   EMPLOYEE SETTINGS PAGE STYLES
+   (Reuses admin-dashboard + employee-dashboard + employee-profile)
+========================================= */
+
+.eset-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.eset-field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #dfd9cc;
+}
+
+.eset-field select {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 245, 220, 0.14);
+  background: #232327;
+  color: #f6f3eb;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.18s ease;
+}
+
+.eset-field select:focus {
+  border-color: var(--gold-border);
+}
+
+.eset-field select option {
+  background: #202024;
+  color: #f5f2ea;
+}
+
+.privacy-btn-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 2px;
+}

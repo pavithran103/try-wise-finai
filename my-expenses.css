@@ -1,0 +1,298 @@
+/* =========================================
+   MY EXPENSES PAGE STYLES
+   (Reuses admin-dashboard.css + employee-dashboard.css)
+========================================= */
+
+.myexp-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 15px 20px 18px;
+  background: #101012;
+  min-width: 0;
+}
+
+/* Toolbar */
+.myexp-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255, 245, 220, 0.08);
+}
+
+.myexp-tabs {
+  border-bottom: none;
+  margin-bottom: 0;
+  gap: 24px;
+}
+
+.myexp-tabs .filter-tab {
+  font-size: 12.5px;
+  padding: 4px 2px 11px;
+}
+
+.myexp-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.date-select-pill {
+  height: 33px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 245, 220, 0.14);
+  background: #1e1e22;
+  color: #e6e2d8;
+}
+
+.date-select-pill svg {
+  width: 14px;
+  height: 14px;
+  color: #cfc9bc;
+}
+
+.date-select-pill select {
+  border: none;
+  background: transparent;
+  color: #e6e2d8;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  outline: none;
+  cursor: pointer;
+}
+
+.date-select-pill select option {
+  background: #202024;
+  color: #f4f1ea;
+}
+
+.gold-solid-btn {
+  height: 33px;
+  padding: 0 15px;
+  border-radius: 7px;
+  border: 1px solid rgba(244, 219, 146, 0.6);
+  background: linear-gradient(90deg, #b89242 0%, #ecd286 50%, #c8a252 100%);
+  color: #17130a;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.gold-solid-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* 3 KPI Cards */
+.myexp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.myexp-kpi {
+  padding: 14px 16px 13px;
+  border-radius: 10px;
+  background: #18181b;
+  border: 1px solid rgba(255, 245, 220, 0.1);
+  gap: 6px;
+}
+
+.val-amber {
+  color: #f19a4c;
+}
+
+.sq-green {
+  color: #46dc82;
+  background: rgba(56, 201, 118, 0.14);
+  border: 1px solid rgba(56, 201, 118, 0.3);
+}
+
+/* Expenses History Card */
+.history-card {
+  padding: 15px 18px 10px;
+  gap: 10px;
+  flex: 1;
+}
+
+.history-sub {
+  font-size: 11px;
+  color: #9f9a8f;
+  margin-top: 2px;
+}
+
+.myexp-table-wrap {
+  overflow-x: auto;
+}
+
+.myexp-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+}
+
+.myexp-table thead th {
+  text-align: left;
+  padding: 9px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #a6a195;
+  border-bottom: 1px solid rgba(255, 245, 220, 0.08);
+}
+
+.myexp-table tbody td {
+  padding: 12px 10px;
+  font-size: 12.5px;
+  color: #eae6dc;
+  border-bottom: 1px solid rgba(255, 245, 220, 0.06);
+  vertical-align: middle;
+}
+
+.myexp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.myexp-table tbody tr.exp-row:hover {
+  background: rgba(212, 175, 85, 0.04);
+}
+
+.myexp-table tbody tr.has-note td {
+  border-bottom: none;
+  padding-bottom: 6px;
+}
+
+.admin-note-row td {
+  padding: 0 10px 12px !important;
+  border-bottom: 1px solid rgba(255, 245, 220, 0.06);
+}
+
+.admin-note-banner {
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(104, 38, 28, 0.44), rgba(68, 28, 24, 0.36));
+  border: 1px solid rgba(220, 88, 66, 0.36);
+  color: #f4a48d;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.col-action {
+  text-align: right !important;
+}
+
+.vendor-stack,
+.cat-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vendor-name,
+.cat-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.vendor-note {
+  font-size: 10.5px;
+  color: #9f9a8f;
+}
+
+.cat-ai-tag {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 2px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #f2cf70;
+  background: rgba(155, 118, 34, 0.2);
+  border: 1px solid rgba(212, 175, 85, 0.36);
+}
+
+.exp-status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 3.5px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.st-approved {
+  color: #5ee292;
+  background: rgba(34, 138, 78, 0.22);
+  border: 1px solid rgba(56, 201, 118, 0.42);
+}
+
+.st-pending {
+  color: #f4c85c;
+  background: rgba(168, 124, 34, 0.24);
+  border: 1px solid rgba(231, 181, 74, 0.46);
+}
+
+.st-rejected {
+  color: #f58a76;
+  background: rgba(188, 52, 42, 0.24);
+  border: 1px solid rgba(241, 91, 91, 0.46);
+}
+
+.exp-action-btn {
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 85, 0.48);
+  background: rgba(112, 88, 36, 0.24);
+  color: #f2da92;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.exp-action-btn:hover {
+  background: rgba(152, 118, 46, 0.42);
+  border-color: var(--gold-bright);
+  transform: translateY(-1px);
+}
+
+.exp-resubmit-btn {
+  border-color: rgba(242, 205, 108, 0.62);
+  background: rgba(145, 110, 32, 0.34);
+  color: #f6e09e;
+}
+
+/* Responsive */
+@media (max-width: 1180px) {
+  .myexp-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 920px) {
+  .myexp-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .myexp-cta-group {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRY WISE | FinAI — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin-dashboard.css" />
+  <link rel="stylesheet" href="employee-dashboard.css" />
+  <link rel="stylesheet" href="employee-profile.css" />
+  <link rel="stylesheet" href="employee-settings.css" />
+</head>
+<body class="employee-portal-page emp-settings-page">
+  <!-- Luxury Black-Gold Marble Outer Frame + Subtle Floating Elements -->
+  <div class="marble-frame" aria-hidden="true">
+    <img src="assets/marble-waves-bg.jpg" alt="" class="marble-frame-img" />
+    <div class="marble-frame-tint"></div>
+    <div class="ambient-floats">
+      <span class="float-orb orb-1"></span>
+      <span class="float-orb orb-2"></span>
+      <span class="float-orb orb-3"></span>
+      <span class="float-orb orb-4"></span>
+      <span class="float-orb orb-5"></span>
+      <span class="float-orb orb-6"></span>
+      <span class="float-spark spark-1"></span>
+      <span class="float-spark spark-2"></span>
+      <span class="float-spark spark-3"></span>
+      <span class="float-spark spark-4"></span>
+      <span class="float-spark spark-5"></span>
+      <span class="float-spark spark-6"></span>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Shell -->
+  <div class="portal-shell">
+    <!-- TOP HEADER BAR -->
+    <header class="topbar emp-topbar">
+      <div class="topbar-brand">
+        <img src="assets/tw-crest.jpg" alt="Try Wise Crest" class="brand-crest" />
+        <div class="brand-stack">
+          <div class="brand-wordmark">
+            <span class="w-try">TRY</span>
+            <span class="w-wise">WISE</span>
+            <span class="w-sep">|</span>
+            <span class="w-finai">FinAI</span>
+          </div>
+          <span class="portal-pill">EMPLOYEE PORTAL</span>
+        </div>
+      </div>
+
+      <div class="topbar-heading-stack">
+        <h1 class="page-heading">Settings</h1>
+        <p class="page-subhead">Configure your app preferences, theme, alerts, and privacy settings</p>
+      </div>
+
+      <div class="topbar-search emp-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input
+          id="empSettingsSearch"
+          type="text"
+          placeholder="Search settings, preferences..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="topbar-actions">
+        <button id="notifBtn" class="icon-btn notif-btn" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot" aria-hidden="true"></span>
+        </button>
+
+        <div id="profileMenu" class="profile-pill emp-profile-pill" role="button" tabindex="0" title="Account &amp; Logout">
+          <div class="emp-avatar-circle" aria-hidden="true">RS</div>
+          <div class="profile-meta">
+            <span class="profile-name">Rahul S.</span>
+            <span class="profile-role">Engineering &bull; TW-1024</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BODY SPLIT: SIDEBAR + MAIN -->
+    <div class="portal-body">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <p class="nav-label">Main Navigation</p>
+          <nav class="nav-list" aria-label="Employee Navigation">
+            <button type="button" class="nav-item" data-nav="Dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.2"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.2"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.2"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.2"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Pay via UPI">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+              <span>Pay via UPI</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Scan Receipt (OCR)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 8V5a1 1 0 0 1 1-1h3"></path>
+                <path d="M16 4h3a1 1 0 0 1 1 1v3"></path>
+                <path d="M20 16v3a1 1 0 0 1-1 1h-3"></path>
+                <path d="M8 20H5a1 1 0 0 1-1-1v-3"></path>
+                <rect x="9" y="8" width="6" height="8" rx="1"></rect>
+              </svg>
+              <span>Scan Receipt (OCR)</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="My Expenses">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+              <span>My Expenses</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Profile & Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+              </svg>
+              <span>Profile &amp; Settings</span>
+            </button>
+
+            <button type="button" class="nav-item is-active" data-nav="Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Settings</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom emp-sidebar-bottom">
+          <button id="switchAdminBtn" class="emp-footer-link" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 3 21 7 17 11"></polyline>
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <polyline points="7 21 3 17 7 13"></polyline>
+              <line x1="21" y1="17" x2="3" y2="17"></line>
+            </svg>
+            <span>Switch to Admin View</span>
+          </button>
+
+          <button id="logoutBtn" class="emp-footer-link" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Logout</span>
+          </button>
+
+          <p class="demo-emp-note">Demo Employee Mode &bull; ID: TW-1024</p>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="eprof-main">
+        <div class="eprof-grid">
+          <!-- LEFT COLUMN -->
+          <div class="eprof-col">
+            <!-- Card 1: App & Display Preferences -->
+            <article class="panel-card eprof-card" data-search="app display preferences theme dark gold language english currency inr compact table view">
+              <h2 class="eprof-card-title">App &amp; Display Preferences</h2>
+
+              <div class="eset-field">
+                <label for="themeSelect">Theme</label>
+                <select id="themeSelect">
+                  <option value="dark-gold">Dark Gold (Default)</option>
+                  <option value="obsidian">Obsidian Minimal</option>
+                  <option value="charcoal">Warm Charcoal</option>
+                </select>
+              </div>
+
+              <div class="eset-field">
+                <label for="langSelect">Language</label>
+                <select id="langSelect">
+                  <option value="en">English</option>
+                  <option value="ta">Tamil</option>
+                  <option value="hi">Hindi</option>
+                </select>
+              </div>
+
+              <div class="eset-field">
+                <label for="currSelect">Currency Format</label>
+                <select id="currSelect">
+                  <option value="INR">INR (₹)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                </select>
+              </div>
+
+              <div class="pref-row">
+                <div>
+                  <p class="pref-title">Compact Table View</p>
+                  <p class="pref-desc">Reduces row padding in tables</p>
+                </div>
+                <label class="toggle-switch">
+                  <input id="toggleCompact" type="checkbox" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </article>
+
+            <!-- Card 2: UPI & Quick Pay Settings -->
+            <article class="panel-card eprof-card" data-search="upi quick pay auto save note remember project clear cached upi ids">
+              <h2 class="eprof-card-title">UPI &amp; Quick Pay Settings</h2>
+
+              <div class="pref-row">
+                <div>
+                  <p class="pref-title">Auto-Save Note Before UPI Launch</p>
+                  <p class="pref-desc">Pre-fills UPI note into tracker history</p>
+                </div>
+                <label class="toggle-switch">
+                  <input id="toggleAutoSaveNote" type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="pref-row">
+                <div>
+                  <p class="pref-title">Remember Last Selected Project</p>
+                  <p class="pref-desc">Auto-selects last used project for new payments</p>
+                </div>
+                <label class="toggle-switch">
+                  <input id="toggleRememberProj" type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div>
+                <button id="clearUpiIdsBtn" class="gold-outline-sm" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"></path>
+                  </svg>
+                  <span>Clear Cached UPI IDs</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- RIGHT COLUMN -->
+          <div class="eprof-col">
+            <!-- Card 3: Notifications -->
+            <article class="panel-card eprof-card" data-search="notifications in-app claim alerts push approval weekly spend summary email">
+              <h2 class="eprof-card-title">Notifications</h2>
+
+              <div class="pref-row">
+                <div>
+                  <p class="pref-title">In-App Claim Status Alerts</p>
+                  <p class="pref-desc">Notify when claims are approved, pending, or flagged</p>
+                </div>
+                <label class="toggle-switch">
+                  <input id="toggleInApp" type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="pref-row">
+                <div>
+                  <p class="pref-title">Push Notifications on Approval</p>
+                  <p class="pref-desc">Receive instant alerts on mobile &amp; desktop</p>
+                </div>
+                <label class="toggle-switch">
+                  <input id="togglePush" type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="pref-row">
+                <div>
+                  <p class="pref-title">Weekly Spend Summary Email</p>
+                  <p class="pref-desc">Send weekly digest of personal claims &amp; limits</p>
+                </div>
+                <label class="toggle-switch">
+                  <input id="toggleWeeklyEmail" type="checkbox" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </article>
+
+            <!-- Card 4: Data & Privacy -->
+            <article class="panel-card eprof-card" data-search="data privacy auto attach receipt location download expense csv clear local app cache">
+              <h2 class="eprof-card-title">Data &amp; Privacy</h2>
+
+              <div class="pref-row">
+                <div>
+                  <p class="pref-title">Auto-Attach Receipt Location</p>
+                  <p class="pref-desc">Attach location metadata to receipt uploads</p>
+                </div>
+                <label class="toggle-switch">
+                  <input id="toggleLocation" type="checkbox" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="privacy-btn-stack">
+                <button id="downloadCsvBtn" class="gold-outline-sm" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Download My Expense Data (CSV)</span>
+                </button>
+
+                <button id="clearCacheBtn" class="danger-outline-btn" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                  </svg>
+                  <span>Clear Local App Cache</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="eprof-footer-bar">
+          <div class="demo-mini-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+            <div>
+              <strong>Demo Employee Mode</strong>
+              <span>ID: TW-1024</span>
+            </div>
+          </div>
+
+          <div class="eprof-save-btns">
+            <button id="resetBtn" class="gold-outline-btn" type="button">Reset Defaults</button>
+            <button id="saveBtn" class="gold-solid-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Save Settings</span>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card emp-dash-modal">
+      <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close">&times;</button>
+      <img src="assets/tw-crest.jpg" alt="" class="modal-crest" />
+      <h3 id="modalTitle" class="modal-title">FinAI Notice</h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-actions">
+        <button id="modalSecondaryBtn" class="modal-btn-sec hidden" type="button">Cancel</button>
+        <button id="modalPrimaryBtn" class="modal-btn-pri" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="employee-settings.js"></script>
+</body>
+</html>

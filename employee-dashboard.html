@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRY WISE | FinAI — Employee Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin-dashboard.css" />
+  <link rel="stylesheet" href="employee-dashboard.css" />
+</head>
+<body class="employee-portal-page">
+  <!-- Luxury Black-Gold Marble Outer Frame + Subtle Floating Elements -->
+  <div class="marble-frame" aria-hidden="true">
+    <img src="assets/marble-waves-bg.jpg" alt="" class="marble-frame-img" />
+    <div class="marble-frame-tint"></div>
+    <div class="ambient-floats">
+      <span class="float-orb orb-1"></span>
+      <span class="float-orb orb-2"></span>
+      <span class="float-orb orb-3"></span>
+      <span class="float-orb orb-4"></span>
+      <span class="float-orb orb-5"></span>
+      <span class="float-orb orb-6"></span>
+      <span class="float-spark spark-1"></span>
+      <span class="float-spark spark-2"></span>
+      <span class="float-spark spark-3"></span>
+      <span class="float-spark spark-4"></span>
+      <span class="float-spark spark-5"></span>
+      <span class="float-spark spark-6"></span>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Shell -->
+  <div class="portal-shell">
+    <!-- TOP HEADER BAR -->
+    <header class="topbar emp-topbar">
+      <div class="topbar-brand">
+        <img src="assets/tw-crest.jpg" alt="Try Wise Crest" class="brand-crest" />
+        <div class="brand-stack">
+          <div class="brand-wordmark">
+            <span class="w-try">TRY</span>
+            <span class="w-wise">WISE</span>
+            <span class="w-sep">|</span>
+            <span class="w-finai">FinAI</span>
+          </div>
+          <span class="portal-pill">EMPLOYEE PORTAL</span>
+        </div>
+      </div>
+
+      <div class="topbar-heading-stack">
+        <h1 class="page-heading">Employee Dashboard</h1>
+        <p class="page-subhead">Track your expenses, voice-log in Tanglish, and manage claims</p>
+      </div>
+
+      <div class="topbar-search emp-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input
+          id="empSearchInput"
+          type="text"
+          placeholder="Search expenses, voice logs, or claims..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="topbar-actions">
+        <button id="notifBtn" class="icon-btn notif-btn" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot" aria-hidden="true"></span>
+        </button>
+
+        <div id="profileMenu" class="profile-pill emp-profile-pill" role="button" tabindex="0" title="Account &amp; Logout">
+          <div class="emp-avatar-circle" aria-hidden="true">PV</div>
+          <div class="profile-meta">
+            <span class="profile-name">Pavithran</span>
+            <span class="profile-role">(Engineering) &bull; TW-1024</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BODY SPLIT: SIDEBAR + MAIN -->
+    <div class="portal-body">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <p class="nav-label">Main Navigation</p>
+          <nav class="nav-list" aria-label="Employee Navigation">
+            <button type="button" class="nav-item is-active" data-nav="Dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.2"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.2"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.2"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.2"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Pay via UPI">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+              <span>Pay via UPI</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Scan Receipt (OCR)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 8V5a1 1 0 0 1 1-1h3"></path>
+                <path d="M16 4h3a1 1 0 0 1 1 1v3"></path>
+                <path d="M20 16v3a1 1 0 0 1-1 1h-3"></path>
+                <path d="M8 20H5a1 1 0 0 1-1-1v-3"></path>
+                <rect x="9" y="8" width="6" height="8" rx="1"></rect>
+              </svg>
+              <span>Scan Receipt (OCR)</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="My Expenses">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+              <span>My Expenses</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Profile & Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Profile &amp; Settings</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Settings</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom emp-sidebar-bottom">
+          <button id="switchAdminBtn" class="emp-footer-link" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 3 21 7 17 11"></polyline>
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <polyline points="7 21 3 17 7 13"></polyline>
+              <line x1="21" y1="17" x2="3" y2="17"></line>
+            </svg>
+            <span>Switch to Admin View</span>
+          </button>
+
+          <button id="logoutBtn" class="emp-footer-link" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Logout</span>
+          </button>
+
+          <p class="demo-emp-note">Demo Employee Mode &bull; ID: TW-1024</p>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="emp-main">
+        <!-- ROW 1: 3 KPI CARDS -->
+        <section class="emp-kpi-grid" aria-label="My expense summary">
+          <article class="kpi-card emp-dash-kpi">
+            <div class="emp-kpi-head">
+              <div>
+                <span class="kpi-label">My Spend (This Month)</span>
+                <p id="empSpendVal" class="kpi-value">₹4,580 <span class="kpi-sub-limit">/ ₹15,000</span></p>
+              </div>
+              <span class="kpi-square-icon sq-gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 7H5a2 2 0 0 1 0-4h13"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H5"></path>
+                  <circle cx="17" cy="14" r="1.2" fill="currentColor"></circle>
+                </svg>
+              </span>
+            </div>
+            <div class="progress-track emp-spend-track">
+              <div id="empSpendBar" class="progress-fill fill-gold" style="width: 30.5%"></div>
+            </div>
+            <p id="empSpendSub" class="kpi-meta">₹10,420 remaining (30% of monthly limit used)</p>
+          </article>
+
+          <article class="kpi-card emp-dash-kpi">
+            <div class="emp-kpi-head">
+              <div>
+                <span class="kpi-label">Pending Claims</span>
+                <p id="empPendingVal" class="kpi-value val-coral-soft">2 Claims</p>
+              </div>
+              <span class="kpi-square-icon sq-gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <circle cx="12" cy="15" r="2.2"></circle>
+                </svg>
+              </span>
+            </div>
+            <p id="empPendingSub" class="kpi-meta">₹330 awaiting manager review</p>
+          </article>
+
+          <article class="kpi-card emp-dash-kpi">
+            <div class="emp-kpi-head">
+              <div>
+                <span class="kpi-label">Approved / Reimbursed</span>
+                <p id="empApprovedVal" class="kpi-value val-green">₹2,950.00</p>
+              </div>
+              <span class="kpi-square-icon sq-gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="8.5"></circle>
+                  <polyline points="8.5 12.2 11 14.8 15.8 9.6"></polyline>
+                </svg>
+              </span>
+            </div>
+            <p class="kpi-meta">Successfully processed this cycle</p>
+          </article>
+        </section>
+
+        <!-- ROW 2: FIN AI VOICE ASSISTANT -->
+        <section class="panel-card voice-card" aria-label="Fin AI Voice Assistant">
+          <div class="voice-head">
+            <h2 class="voice-title">Fin AI Voice Assistant</h2>
+            <span class="voice-pill-gold">Live Voice Logging</span>
+            <span class="voice-pill-green">&#10003; Owner Verified: Pavithran</span>
+          </div>
+
+          <div class="voice-body">
+            <!-- Left: Glowing Mic + Equalizer Bars -->
+            <div class="voice-mic-zone">
+              <div class="wave-group" aria-hidden="true">
+                <span class="wave-bar" style="--h:10px;--d:0s"></span>
+                <span class="wave-bar" style="--h:20px;--d:0.15s"></span>
+                <span class="wave-bar" style="--h:30px;--d:0.3s"></span>
+                <span class="wave-bar" style="--h:16px;--d:0.45s"></span>
+                <span class="wave-bar" style="--h:26px;--d:0.2s"></span>
+              </div>
+
+              <button id="voiceMicBtn" type="button" class="voice-mic-btn" title="Tap to speak in Tanglish, Tamil, or English">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="22"></line>
+                  <line x1="8" y1="22" x2="16" y2="22"></line>
+                </svg>
+              </button>
+
+              <div class="wave-group" aria-hidden="true">
+                <span class="wave-bar" style="--h:26px;--d:0.25s"></span>
+                <span class="wave-bar" style="--h:16px;--d:0.4s"></span>
+                <span class="wave-bar" style="--h:30px;--d:0.1s"></span>
+                <span class="wave-bar" style="--h:20px;--d:0.35s"></span>
+                <span class="wave-bar" style="--h:10px;--d:0.5s"></span>
+              </div>
+            </div>
+
+            <!-- Middle: Transcript & AI Reply Bubbles -->
+            <div class="voice-bubbles">
+              <div id="voiceUserBubble" class="voice-bubble-user">
+                "Hey Fin AI, na ippo hotel la 130rs ku fish sapten, 200rs ku chicken rice sapten"
+              </div>
+              <span id="voiceStatusMeta" class="voice-meta">Just Now &bull; Voice</span>
+              <div id="voiceAiBubble" class="voice-bubble-ai">
+                "Updated ₹130 for Fish and ₹200 for Chicken Rice. Auto-categorized to Food &amp; Dining."
+              </div>
+            </div>
+
+            <!-- Right: Auto-Saved Split Entries -->
+            <div class="voice-splits-col">
+              <div id="voiceSplitsList" class="voice-splits-list">
+                <div class="voice-split-item">
+                  <span>Fish (Hotel) &bull; ₹130 &bull; Food</span>
+                  <em class="auto-saved-pill">Auto-Saved</em>
+                </div>
+                <div class="voice-split-item">
+                  <span>Chicken Rice (Hotel) &bull; ₹200 &bull; Food</span>
+                  <em class="auto-saved-pill">Auto-Saved</em>
+                </div>
+              </div>
+              <p class="voice-hint">Press mic to speak in English, Tamil, or Tanglish &bull; AI split complete</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 3: QUICK ACTIONS + INLINE FILTER TABS -->
+        <section class="quick-actions-section">
+          <h2 class="section-heading">Quick Actions</h2>
+
+          <div class="qa-tabs-row">
+            <button id="payUpiCardBtn" type="button" class="qa-card qa-gold qa-compact">
+              <div class="qa-left">
+                <span class="qa-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="3" width="10" height="18" rx="2"></rect>
+                    <path d="M16 12h5"></path>
+                    <polyline points="18.5 9.5 21 12 18.5 14.5"></polyline>
+                  </svg>
+                </span>
+                <span class="qa-title">Pay via UPI Intent</span>
+              </div>
+              <span class="qa-cta">Start UPI Pay &rarr;</span>
+            </button>
+
+            <button id="scanOcrCardBtn" type="button" class="qa-card qa-dark qa-compact">
+              <div class="qa-left">
+                <span class="qa-icon gold-tint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 8V5a1 1 0 0 1 1-1h3"></path>
+                    <path d="M16 4h3a1 1 0 0 1 1 1v3"></path>
+                    <path d="M20 16v3a1 1 0 0 1-1 1h-3"></path>
+                    <path d="M8 20H5a1 1 0 0 1-1-1v-3"></path>
+                    <rect x="8.5" y="8.5" width="7" height="7" rx="1"></rect>
+                    <circle cx="12" cy="12" r="1.4"></circle>
+                  </svg>
+                </span>
+                <span class="qa-title">Scan Receipt (OCR)</span>
+              </div>
+              <span class="qa-cta gold-text">Upload Receipt &rarr;</span>
+            </button>
+
+            <div class="segmented-tabs emp-tabs" role="tablist" aria-label="Filter recent transactions">
+              <button type="button" class="seg-tab is-active" data-filter="all">All (5)</button>
+              <button type="button" class="seg-tab" data-filter="voice">Voice Logs (2)</button>
+              <button type="button" class="seg-tab" data-filter="pending">Pending (2)</button>
+              <button type="button" class="seg-tab" data-filter="approved">Approved (3)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 4: RECENT TRANSACTIONS -->
+        <section class="panel-card txns-card">
+          <h2 class="section-heading">Recent Transactions</h2>
+
+          <div class="txns-table-wrap">
+            <table class="txns-table">
+              <thead>
+                <tr>
+                  <th>Date / Time</th>
+                  <th>Vendor / Note</th>
+                  <th>Category</th>
+                  <th>Payment Mode</th>
+                  <th>Amount</th>
+                  <th class="col-status">Status</th>
+                </tr>
+              </thead>
+              <tbody id="empTxnsBody">
+                <!-- Populated cleanly via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card emp-dash-modal">
+      <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close">&times;</button>
+      <img src="assets/tw-crest.jpg" alt="" class="modal-crest" />
+      <h3 id="modalTitle" class="modal-title">FinAI Notice</h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-actions">
+        <button id="modalSecondaryBtn" class="modal-btn-sec hidden" type="button">Cancel</button>
+        <button id="modalPrimaryBtn" class="modal-btn-pri" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="employee-dashboard.js"></script>
+</body>
+</html>

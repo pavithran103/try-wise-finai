@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRY WISE | FinAI — Reports &amp; Export</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin-dashboard.css" />
+  <link rel="stylesheet" href="reports-export.css" />
+</head>
+<body class="reports-page">
+  <!-- Luxury Black-Gold Marble Outer Frame + Subtle Floating Elements -->
+  <div class="marble-frame" aria-hidden="true">
+    <img src="assets/marble-waves-bg.jpg" alt="" class="marble-frame-img" />
+    <div class="marble-frame-tint"></div>
+    <div class="ambient-floats">
+      <span class="float-orb orb-1"></span>
+      <span class="float-orb orb-2"></span>
+      <span class="float-orb orb-3"></span>
+      <span class="float-orb orb-4"></span>
+      <span class="float-orb orb-5"></span>
+      <span class="float-orb orb-6"></span>
+      <span class="float-spark spark-1"></span>
+      <span class="float-spark spark-2"></span>
+      <span class="float-spark spark-3"></span>
+      <span class="float-spark spark-4"></span>
+      <span class="float-spark spark-5"></span>
+      <span class="float-spark spark-6"></span>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Shell -->
+  <div class="portal-shell">
+    <!-- TOP HEADER BAR -->
+    <header class="topbar reports-topbar">
+      <div class="topbar-brand">
+        <img src="assets/tw-crest.jpg" alt="Try Wise Crest" class="brand-crest" />
+        <div class="brand-stack">
+          <div class="brand-wordmark">
+            <span class="w-try">TRY</span>
+            <span class="w-wise">WISE</span>
+            <span class="w-sep">|</span>
+            <span class="w-finai">FinAI</span>
+          </div>
+          <span class="portal-pill">ADMIN / MANAGER PORTAL</span>
+        </div>
+      </div>
+
+      <div class="topbar-heading-stack">
+        <h1 class="page-heading">Reports &amp; Export</h1>
+        <p class="page-subhead">Generate audit-ready financial summaries and export expense data</p>
+      </div>
+
+      <div class="topbar-search reports-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input
+          id="reportsSearchInput"
+          type="text"
+          placeholder="Search reports, exports, or audit files..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="topbar-actions">
+        <button id="notifBtn" class="icon-btn notif-btn" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot" aria-hidden="true"></span>
+        </button>
+
+        <div id="profileMenu" class="profile-pill" role="button" tabindex="0" title="Account &amp; Sign Out">
+          <img id="adminAvatar" src="assets/alex-avatar.jpg" alt="Alex V." class="profile-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="profile-avatar-fallback" aria-hidden="true">AV</div>
+          <div class="profile-meta">
+            <span class="profile-name">Alex V.</span>
+            <span class="profile-role">Senior Manager | &bull; Admin</span>
+          </div>
+          <svg class="profile-crown" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 18h18l-1.5-10-4.5 4L12 5l-3 7-4.5-4L3 18zm1 2h16v1.8H4V20z"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- BODY SPLIT: SIDEBAR + MAIN -->
+    <div class="portal-body">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <p class="nav-label">Main Navigation</p>
+          <nav class="nav-list" aria-label="Main Navigation">
+            <button type="button" class="nav-item" data-nav="Dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.2"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.2"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.2"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.2"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Pending Approvals">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15.5 14"></polyline>
+              </svg>
+              <span>Pending Approvals</span>
+              <span class="nav-badge">8</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Project Budgets">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"></path>
+                <path d="M4 10h16"></path>
+                <line x1="8" y1="15" x2="12" y2="15"></line>
+              </svg>
+              <span>Project Budgets</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="AI Cost Audits">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z"></path>
+                <path d="M19 16l.7 2 .3.3 2 .7-2 .7-.3.3-.7 2-.7-2-.3-.3-2-.7 2-.7.3-.3.7-2z"></path>
+              </svg>
+              <span>AI Cost Audits</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Employee Management">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="3.5"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.85"></path>
+                <path d="M16 3.2a3.5 3.5 0 0 1 0 6.6"></path>
+              </svg>
+              <span>Employee Management</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="UPI & Auto-Rules">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 3 21 7 17 11"></polyline>
+                <line x1="3" y1="7" x2="21" y2="7"></line>
+                <polyline points="7 21 3 17 7 13"></polyline>
+                <line x1="21" y1="17" x2="3" y2="17"></line>
+              </svg>
+              <span>UPI &amp; Auto-Rules</span>
+            </button>
+
+            <button type="button" class="nav-item is-active" data-nav="Reports & Export">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+              <span>Reports &amp; Export</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Settings</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button id="switchViewBtn" class="switch-view-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="3.2"></circle>
+              <polyline points="17 8 20 11 17 14"></polyline>
+            </svg>
+            <span>Switch to Employee View</span>
+          </button>
+
+          <button id="demoModeBtn" class="demo-footer" type="button" title="Sign out to login screen">
+            <div class="demo-lock">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+            </div>
+            <div class="demo-text">
+              <span class="demo-title">Demo Admin Mode</span>
+              <span class="demo-sub">Demo Credentials</span>
+            </div>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="reports-main">
+        <!-- ROW 1: FILTER BAR & EXPORT BUTTONS -->
+        <section class="filters-bar" aria-label="Report filters">
+          <div class="filters-group">
+            <div class="filter-box">
+              <label for="dateFilter">Date Range</label>
+              <select id="dateFilter">
+                <option value="oct2026">Oct 1 - Oct 31, 2026</option>
+                <option value="sep2026">Sep 1 - Sep 30, 2026</option>
+                <option value="q3">Q3 2026 (Jul - Sep)</option>
+                <option value="ytd">YTD 2026</option>
+              </select>
+            </div>
+
+            <div class="filter-box">
+              <label for="projectFilter">Project</label>
+              <select id="projectFilter">
+                <option value="all">All Projects</option>
+                <option value="apollo">Project Apollo</option>
+                <option value="orion">Project Orion</option>
+                <option value="titan">Project Titan</option>
+                <option value="ops">Client Operations</option>
+              </select>
+            </div>
+
+            <div class="filter-box">
+              <label for="categoryFilter">Category</label>
+              <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="food">Food &amp; Dining</option>
+                <option value="cloud">Cloud &amp; Infra</option>
+                <option value="travel">Travel &amp; Transport</option>
+                <option value="saas">SaaS Licenses</option>
+              </select>
+            </div>
+
+            <div class="filter-box">
+              <label for="statusFilter">Status</label>
+              <select id="statusFilter">
+                <option value="approved">Approved &amp; Paid</option>
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending Review</option>
+                <option value="flagged">Flagged</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="export-btns-group">
+            <button id="exportCsvBtn" class="gold-outline-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Export CSV</span>
+            </button>
+
+            <button id="downloadPdfBtn" class="gold-solid-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download PDF Report</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ROW 2: 3 GOLD-FRAMED KPI CARDS -->
+        <section class="reports-kpi-grid" aria-label="Export summary metrics">
+          <article class="kpi-card rep-kpi">
+            <div class="rep-kpi-head">
+              <div>
+                <span class="kpi-label">Total Exportable Spend</span>
+                <p id="kpiSpendVal" class="kpi-value">₹14,58,230.00</p>
+              </div>
+              <svg class="kpi-gold-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 7H5a2 2 0 0 1 0-4h13"></path>
+                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H5"></path>
+                <circle cx="17" cy="14" r="1.2" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <p class="kpi-meta">Filtered approved expenditures</p>
+          </article>
+
+          <article class="kpi-card rep-kpi">
+            <div class="rep-kpi-head">
+              <div>
+                <span class="kpi-label">Approved Transactions</span>
+                <p id="kpiRecordsVal" class="kpi-value">142 Records</p>
+              </div>
+              <svg class="kpi-gold-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <polyline points="9 15 11.2 17.2 15.5 13"></polyline>
+              </svg>
+            </div>
+            <p class="kpi-meta">Verified &amp; paid receipts/UPI notes</p>
+            <span class="ready-chip">Ready to Export</span>
+          </article>
+
+          <article class="kpi-card rep-kpi">
+            <div class="rep-kpi-head">
+              <div>
+                <span class="kpi-label">Reports Generated</span>
+                <p id="kpiReportsVal" class="kpi-value">18 This Quarter</p>
+              </div>
+              <svg class="kpi-gold-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="8" y="8" width="12" height="13" rx="2"></rect>
+                <path d="M4 16V6a2 2 0 0 1 2-2h9"></path>
+                <line x1="11" y1="12" x2="17" y2="12"></line>
+                <line x1="11" y1="15.5" x2="15" y2="15.5"></line>
+              </svg>
+            </div>
+            <p class="kpi-meta">Compliance &amp; internal audit exports</p>
+          </article>
+        </section>
+
+        <!-- ROW 3: QUICK REPORT TEMPLATES -->
+        <section class="templates-section">
+          <h2 class="section-heading">Quick Report Templates</h2>
+
+          <div class="templates-grid">
+            <article class="panel-card template-card">
+              <div class="template-top">
+                <span class="template-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="8" y1="13" x2="16" y2="13"></line>
+                    <line x1="8" y1="17" x2="13" y2="17"></line>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="template-title">Monthly Expense Summary</h3>
+                  <p class="template-desc">Full breakdown of team spending, categories, and payment modes</p>
+                </div>
+              </div>
+              <div class="template-bottom">
+                <span class="format-meta-pill">PDF &bull; CSV</span>
+                <button type="button" class="generate-btn" data-template="Monthly Expense Summary" data-format="PDF">Generate</button>
+              </div>
+            </article>
+
+            <article class="panel-card template-card">
+              <div class="template-top">
+                <span class="template-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="9" y1="17" x2="9" y2="14"></line>
+                    <line x1="12" y1="17" x2="12" y2="12"></line>
+                    <line x1="15" y1="17" x2="15" y2="15"></line>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="template-title">Project Budget vs Actual</h3>
+                  <p class="template-desc">Project-wise allocation, burn rates, and variance analysis</p>
+                </div>
+              </div>
+              <div class="template-bottom">
+                <span class="format-meta-pill">Excel &bull; PDF</span>
+                <button type="button" class="generate-btn" data-template="Project Budget vs Actual" data-format="XLSX">Generate</button>
+              </div>
+            </article>
+
+            <article class="panel-card template-card">
+              <div class="template-top">
+                <span class="template-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l7 3v6c0 5-3.1 8.8-7 10.5C8.1 19.8 5 16 5 11V5l7-3z"></path>
+                    <polyline points="9 12 11 14 15 10"></polyline>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="template-title">Tax &amp; Audit Compliance Pack</h3>
+                  <p class="template-desc">Audit-ready packet with verified OCR receipts &amp; UPI notes</p>
+                </div>
+              </div>
+              <div class="template-bottom">
+                <span class="format-meta-pill">ZIP &bull; PDF</span>
+                <button type="button" class="generate-btn" data-template="Tax &amp; Audit Compliance Pack" data-format="ZIP">Generate</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ROW 4: RECENT EXPORTS HISTORY -->
+        <section class="history-section">
+          <h2 class="section-heading">Recent Exports History</h2>
+
+          <div class="history-table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Report Name</th>
+                  <th>Format</th>
+                  <th>Date Generated</th>
+                  <th>Generated By</th>
+                  <th>Status</th>
+                  <th class="col-action">Action</th>
+                </tr>
+              </thead>
+              <tbody id="exportsTableBody">
+                <!-- Populated cleanly via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close">&times;</button>
+      <img src="assets/tw-crest.jpg" alt="" class="modal-crest" />
+      <h3 id="modalTitle" class="modal-title">FinAI Notice</h3>
+      <p id="modalBody" class="modal-body"></p>
+      <div class="modal-actions">
+        <button id="modalSecondaryBtn" class="modal-btn-sec hidden" type="button">Cancel</button>
+        <button id="modalPrimaryBtn" class="modal-btn-pri" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="reports-export.js"></script>
+</body>
+</html>

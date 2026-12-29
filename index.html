@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRY WISE | FinAI — AI Expense Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fullscreen Logo Reveal Video Intro -->
+  <div id="introOverlay" class="intro-overlay" role="dialog" aria-label="Try Wise logo reveal intro">
+    <video
+      id="introVideo"
+      class="intro-video"
+      autoplay
+      muted
+      playsinline
+      preload="auto"
+    >
+      <source src="assets/trywise_logo_reveal.mp4" type="video/mp4" />
+      Your browser does not support HTML5 video.
+    </video>
+
+    <div class="intro-controls">
+      <button id="muteToggleBtn" class="intro-btn" type="button" aria-label="Unmute intro video">
+        <svg id="muteIcon" class="intro-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg id="unmuteIcon" class="intro-btn-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span id="muteLabel">Sound Off</span>
+      </button>
+
+      <button id="skipIntroBtn" class="intro-btn intro-btn-primary" type="button">
+        <span>Skip Intro</span>
+        <svg class="intro-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="intro-progress-track" aria-hidden="true">
+      <div id="introProgressBar" class="intro-progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- Main Application Split-Screen Login -->
+  <main id="appShell" class="app-shell" aria-hidden="true">
+    <!-- Left Branding Panel -->
+    <section class="brand-panel">
+      <div class="brand-bg" aria-hidden="true">
+        <img src="assets/marble-waves-bg.jpg" alt="" class="brand-bg-img" />
+        <div class="brand-bg-vignette"></div>
+        <canvas id="particleCanvas" class="particle-canvas"></canvas>
+      </div>
+
+      <!-- Top Brand Bar -->
+      <header class="brand-header">
+        <div class="brand-lockup">
+          <img src="assets/tw-crest.jpg" alt="Try Wise Crown Emblem" class="header-crest" />
+          <div class="brand-titles">
+            <div class="brand-wordmark">
+              <span class="word-try">TRY</span>
+              <span class="word-wise">WISE</span>
+              <span class="word-sep">|</span>
+              <span class="word-finai">FinAI</span>
+            </div>
+            <p class="brand-tagline">AI Expense Management</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="brand-divider-line" aria-hidden="true"></div>
+
+      <!-- Center Hero Emblem & Copy -->
+      <div class="brand-center">
+        <div class="hero-crest-wrapper">
+          <div class="hero-crest-glow" aria-hidden="true"></div>
+          <img src="assets/tw-crest.jpg" alt="Try Wise FinAI Emblem" class="hero-crest" />
+        </div>
+
+        <h1 class="hero-heading">
+          Smart Spend Management<br />
+          for Try Wise Enterprises
+        </h1>
+        <p class="hero-subtext">
+          Track expenses, automate UPI payments, and<br />
+          optimize project budgets with AI
+        </p>
+
+        <!-- Feature Badges -->
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 2 21 6 17 10"></polyline>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <polyline points="7 22 3 18 7 14"></polyline>
+                <line x1="21" y1="18" x2="3" y2="18"></line>
+              </svg>
+            </div>
+            <span class="feature-label">Real-time UPI Sync</span>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 8V5a1 1 0 0 1 1-1h3"></path>
+                <path d="M16 4h3a1 1 0 0 1 1 1v3"></path>
+                <path d="M20 16v3a1 1 0 0 1-1 1h-3"></path>
+                <path d="M8 20H5a1 1 0 0 1-1-1v-3"></path>
+                <path d="M9 8h6v8l-1.5-1-1.5 1-1.5-1L9 16V8z"></path>
+                <line x1="10.8" y1="10.8" x2="13.2" y2="10.8"></line>
+                <line x1="10.8" y1="13" x2="13.2" y2="13"></line>
+              </svg>
+            </div>
+            <span class="feature-label">AI Receipt OCR</span>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9.5" cy="7.5" r="3.2"></circle>
+                <path d="M3.5 19.5a6 6 0 0 1 10-4.4"></path>
+                <rect x="14.2" y="13.8" width="6.3" height="5.4" rx="1"></rect>
+                <path d="M15.6 13.8v-1.7a1.75 1.75 0 0 1 3.5 0v1.7"></path>
+              </svg>
+            </div>
+            <span class="feature-label">Dual Role Security</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Left Footer -->
+      <footer class="brand-footer">
+        <div class="brand-footer-line" aria-hidden="true"></div>
+        <p>Powered by Try Wise Technology</p>
+      </footer>
+    </section>
+
+    <!-- Subtle Vertical Gold Divider -->
+    <div class="panel-divider" aria-hidden="true"></div>
+
+    <!-- Right Authentication Panel -->
+    <section class="auth-panel">
+      <!-- Golden Circuit Board Background Traces -->
+      <svg class="circuit-bg circuit-left" viewBox="0 0 260 520" fill="none" aria-hidden="true">
+        <g stroke="url(#goldTraceLeft)" stroke-width="1.2" opacity="0.55">
+          <path d="M260 120 H205 L180 145 V290 L145 325 V440" />
+          <path d="M260 155 H225 L205 175 V330 L170 365 V480" />
+          <path d="M260 190 H238 L220 208 V385 L188 417 V520" />
+          <path d="M180 215 H135 L110 240 V350 L85 375 V465" />
+          <path d="M145 355 H108 L80 383 V510" />
+          <path d="M205 260 H160 L132 288 V410" />
+          <path d="M110 285 H65 L40 310 V430" />
+        </g>
+        <g fill="#d4af53" opacity="0.7">
+          <circle cx="145" cy="440" r="2.6" />
+          <circle cx="170" cy="480" r="2.4" />
+          <circle cx="85" cy="465" r="2.2" />
+          <circle cx="40" cy="430" r="2.4" />
+          <circle cx="132" cy="410" r="2.1" />
+          <circle cx="180" cy="215" r="2.2" />
+        </g>
+        <defs>
+          <linearGradient id="goldTraceLeft" x1="260" y1="120" x2="40" y2="500" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f3d98b" stop-opacity="0.7" />
+            <stop offset="60%" stop-color="#a8843c" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#5c471e" stop-opacity="0.05" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <svg class="circuit-bg circuit-right" viewBox="0 0 320 620" fill="none" aria-hidden="true">
+        <g stroke="url(#goldTraceRight)" stroke-width="1.25" opacity="0.6">
+          <path d="M0 110 H75 L105 80 H210 L245 45 V0" />
+          <path d="M0 145 H115 L145 115 H240 L280 75 V0" />
+          <path d="M0 185 H95 L130 220 V340 L165 375 V510" />
+          <path d="M0 225 H60 L90 255 V420 L130 460 V590" />
+          <path d="M130 255 H195 L230 220 V95 L265 60 H320" />
+          <path d="M165 315 H235 L270 280 V140 L305 105 H320" />
+          <path d="M195 375 H255 L290 410 V540" />
+          <path d="M130 495 H205 L240 530 V620" />
+        </g>
+        <g fill="#d4af53" opacity="0.75">
+          <circle cx="210" cy="80" r="2.5" />
+          <circle cx="165" cy="510" r="2.6" />
+          <circle cx="290" cy="540" r="2.4" />
+          <circle cx="195" cy="255" r="2.2" />
+          <circle cx="235" cy="315" r="2.2" />
+          <circle cx="270" cy="140" r="2.3" />
+        </g>
+        <defs>
+          <linearGradient id="goldTraceRight" x1="0" y1="150" x2="310" y2="550" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f3d98b" stop-opacity="0.75" />
+            <stop offset="55%" stop-color="#a8843c" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#5c471e" stop-opacity="0.1" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- Subtle Replay Intro Trigger -->
+      <button id="replayIntroBtn" class="replay-btn" type="button" title="Replay Try Wise Logo Reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span>Replay Intro</span>
+      </button>
+
+      <!-- Login Card -->
+      <div class="login-card">
+        <div class="card-logo-wrap">
+          <img src="assets/tw-crest.jpg" alt="FinAI Crest" class="card-crest" />
+        </div>
+
+        <h2 class="card-title">Welcome to FinAI</h2>
+        <p class="card-subtitle">Please sign in to access your dashboard</p>
+
+        <!-- Dual Role Selector -->
+        <div class="role-selector" role="tablist" aria-label="Select login role">
+          <button
+            type="button"
+            class="role-tab is-active"
+            role="tab"
+            aria-selected="true"
+            data-role="admin"
+          >
+            <svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18h18L19 7l-4.5 4L12 5l-2.5 6L5 7 3 18z"></path>
+              <line x1="5" y1="21" x2="19" y2="21"></line>
+            </svg>
+            <span class="role-name">Admin / Manager</span>
+            <span class="role-desc">Manage Budgets &amp; Approvals</span>
+          </button>
+
+          <button
+            type="button"
+            class="role-tab"
+            role="tab"
+            aria-selected="false"
+            data-role="employee"
+          >
+            <svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="15" rx="2"></rect>
+              <path d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5"></path>
+              <circle cx="9.2" cy="11.5" r="2"></circle>
+              <path d="M6.2 16.5a3 3 0 0 1 6 0"></path>
+              <line x1="14.5" y1="10.8" x2="18.2" y2="10.8"></line>
+              <line x1="14.5" y1="14" x2="17.5" y2="14"></line>
+            </svg>
+            <span class="role-name">Employee</span>
+            <span class="role-desc">Track Expenses &amp; UPI Claims</span>
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="login-form" novalidate>
+          <div class="field-group">
+            <label for="emailInput" class="field-label">Corporate Email or ID</label>
+            <div class="identity-row">
+              <div class="input-wrap input-email">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+                </svg>
+                <input
+                  id="emailInput"
+                  name="email"
+                  type="email"
+                  placeholder="e.g., admin@trywise.com"
+                  autocomplete="username"
+                />
+              </div>
+
+              <span class="identity-or">or</span>
+
+              <div class="input-wrap input-empid">
+                <input
+                  id="empIdInput"
+                  name="empId"
+                  type="text"
+                  placeholder="TW-1024"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="passwordInput" class="field-label">Password</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+              <input
+                id="passwordInput"
+                name="password"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+              <button
+                id="togglePasswordBtn"
+                class="eye-btn"
+                type="button"
+                aria-label="Show password"
+              >
+                <svg id="eyeOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                  <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+                <svg id="eyeOnIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="forgot-dev-row">
+            <button id="forgotBtn" class="forgot-pill-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="8" cy="15" r="4"></circle>
+                <line x1="10.85" y1="12.15" x2="19" y2="4"></line>
+                <line x1="15" y1="8" x2="18" y2="11"></line>
+                <line x1="17.5" y1="5.5" x2="20.5" y2="8.5"></line>
+              </svg>
+              <span>Forgot password?</span>
+            </button>
+          </div>
+
+          <div class="options-row">
+            <label class="checkbox-wrap">
+              <input id="rememberMe" type="checkbox" />
+              <span class="checkbox-box" aria-hidden="true"></span>
+              <span class="checkbox-label">Remember me</span>
+            </label>
+
+            <div class="tfa-badge" title="Two-Factor Authentication is enabled for your organization">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l7 3.2v5.8c0 5-3.1 8.8-7 10.5-3.9-1.7-7-5.5-7-10.5V5.2L12 2z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+              <span>Two-Factor Authentication (2FA)</span>
+            </div>
+          </div>
+
+          <p id="formMessage" class="form-message" role="alert" aria-live="polite"></p>
+
+          <button id="signInBtn" class="submit-btn" type="submit">
+            <span>Sign In to Dashboard</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <p class="card-footer">
+          Authorized Try Wise Personnel Only &bull; Protected by Enterprise Encryption
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal for Forgot Password / Demo Confirmation -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      <img src="assets/tw-crest.jpg" alt="" class="modal-crest" />
+      <h3 id="modalTitle" class="modal-title">Password Reset</h3>
+      <p id="modalBody" class="modal-body"></p>
+      <button id="modalActionBtn" class="submit-btn modal-btn" type="button">Got it</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
