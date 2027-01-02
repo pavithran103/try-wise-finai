@@ -1,25 +1,23 @@
 (() => {
-  const recentPayments = [
-    { id: "u1", merchant: "Tea Kadai", note: "Food", amount: 300, status: "Completed", time: "Today, 10:15 AM" },
-    { id: "u2", merchant: "Uber India", note: "Travel", amount: 850, status: "Pending", time: "Today, 11:30 AM" },
-    { id: "u3", merchant: "Swiggy", note: "Dinner", amount: 1250, status: "Approved", time: "Yesterday" },
-  ];
-
-  let totalUpiCount = 12;
-  let txnCounter = 1042;
+  let selectedApp = "PhonePe";
+  let merchantName = "Annapoorna Tiffin Centre";
+  let merchantVpa = "annapoorna@ybl";
   let toastTimer = null;
 
   const receiverInput = document.getElementById("receiverUpiInput");
+  const vmName = document.getElementById("vmName");
+  const upiVerifiedDot = document.getElementById("upiVerifiedDot");
   const amountInput = document.getElementById("payAmountInput");
+  const amtChips = document.querySelectorAll(".amt-chip");
   const noteInput = document.getElementById("payNoteInput");
   const costCenterSelect = document.getElementById("costCenterSelect");
   const aiCategoryText = document.getElementById("aiCategoryText");
-  const liveDeepLink = document.getElementById("liveDeepLink");
-  const txnRefCode = document.getElementById("txnRefCode");
-  const recentUpiList = document.getElementById("recentUpiList");
-  const viewAllUpiBtn = document.getElementById("viewAllUpiBtn");
-  const upiSearchInput = document.getElementById("upiSearchInput");
-  const upiCheckIcon = document.getElementById("upiCheckIcon");
+
+  const totalPayableText = document.getElementById("totalPayableText");
+  const payingToText = document.getElementById("payingToText");
+  const proceedPayBtnText = document.getElementById("proceedPayBtnText");
+  const proceedHint = document.getElementById("proceedHint");
+  const appRows = document.querySelectorAll(".upi-app-row:not(.is-disabled)");
   const toast = document.getElementById("toast");
 
   const modalBackdrop = document.getElementById("modalBackdrop");
@@ -29,16 +27,6 @@
   const modalPrimaryBtn = document.getElementById("modalPrimaryBtn");
   const modalSecondaryBtn = document.getElementById("modalSecondaryBtn");
   let modalPrimaryHandler = null;
-
-  function formatINR(num) {
-    return (
-      "₹" +
-      Number(num).toLocaleString("en-IN", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      })
-    );
-  }
 
   function showToast(msg) {
     clearTimeout(toastTimer);
@@ -78,143 +66,156 @@
     if (e.target === modalBackdrop) closeModal();
   });
 
+  function getAmountNum() {
+    const n = Number(amountInput.value.replace(/[^0-9.]/g, ""));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+
+  function formatINR(num, decimals = true) {
+    return (
+      "₹" +
+      Number(num).toLocaleString("en-IN", {
+        minimumFractionDigits: decimals ? 2 : 0,
+        maximumFractionDigits: decimals ? 2 : 0,
+      })
+    );
+  }
+
   function detectCategory(text) {
     const s = text.toLowerCase();
-    if (/food|lunch|dinner|tea|snack|swiggy|zomato|cafe|coffee/.test(s)) {
+    if (/tiffin|tea|food|lunch|dinner|coffee|snack|swiggy|zomato|hotel|biryani/.test(s)) {
       return { cat: "Food & Dining", match: "98%" };
     }
-    if (/uber|ola|auto|cab|petrol|fuel|flight|train|travel/.test(s)) {
+    if (/uber|ola|auto|cab|petrol|fuel|bus|train|flight|travel/.test(s)) {
       return { cat: "Travel & Transport", match: "99%" };
     }
-    if (/aws|cloud|adobe|figma|github|saas|license|server/.test(s)) {
+    if (/aws|cloud|adobe|figma|github|saas|server/.test(s)) {
       return { cat: "Cloud & SaaS", match: "96%" };
     }
-    if (/courier|blue dart|office|stationery|print/.test(s)) {
-      return { cat: "Operations & Logistics", match: "95%" };
+    return { cat: "General Business Expense", match: "92%" };
+  }
+
+  function parseMerchantField() {
+    const raw = receiverInput.value.trim();
+    const vpaMatch = raw.match(/[\w.\-]+@[\w.\-]+/);
+    merchantVpa = vpaMatch ? vpaMatch[0] : "annapoorna@ybl";
+    const nameMatch = raw.match(/\(([^)]+)\)/);
+    if (nameMatch) {
+      merchantName = nameMatch[1].trim();
+    } else if (vpaMatch) {
+      const prefix = vpaMatch[0].split("@")[0].replace(/[._-]/g, " ");
+      merchantName = prefix.replace(/\b\w/g, (c) => c.toUpperCase());
     }
-    return { cat: "General Business Expense", match: "91%" };
+    upiVerifiedDot.style.opacity = vpaMatch ? "1" : "0.25";
+    vmName.textContent = merchantName;
   }
 
-  function buildDeepLink() {
-    const pa = receiverInput.value.trim() || "merchant@okaxis";
-    const num = amountInput.value.replace(/[^0-9.]/g, "");
-    const am = num ? String(Number(num)) : "300";
-    const rawNote = noteInput.value.trim() || "Food";
-    const shortNote = rawNote.split(/\s*-\s*/)[0].trim() || rawNote;
-    return `upi://pay?pa=${pa}&am=${am}&tn=${encodeURIComponent(shortNote)}`;
+  function updateSummary() {
+    parseMerchantField();
+    const amt = getAmountNum();
+    const shortAmt = formatINR(amt, false);
+    const fullAmt = formatINR(amt, true);
+
+    totalPayableText.textContent = `Total Payable: ${fullAmt}`;
+    payingToText.textContent = `Paying to: ${merchantName} • ${merchantVpa}`;
+    proceedPayBtnText.textContent = `Proceed to Pay ${fullAmt} →`;
+    proceedHint.textContent = `On tapping Pay, ${selectedApp} will open with pre-filled amount ${shortAmt} and note.`;
+
+    const det = detectCategory(noteInput.value);
+    aiCategoryText.textContent = `AI Category: ${det.cat} (${det.match} Match)`;
+
+    amtChips.forEach((chip) => {
+      chip.classList.toggle("is-active", Number(chip.dataset.amt) === amt);
+    });
+
+    appRows.forEach((row) => {
+      const isSelected = row.dataset.app === selectedApp;
+      row.classList.toggle("is-selected", isSelected);
+      row.setAttribute("aria-checked", String(isSelected));
+      const right = row.querySelector(".app-row-right");
+      right.innerHTML = isSelected
+        ? `<span class="app-autofill-hint">Auto-fills ${shortAmt} &amp; note</span>
+           <span class="app-check-gold" aria-hidden="true">
+             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+               <polyline points="20 6 9 17 4 12"></polyline>
+             </svg>
+           </span>`
+        : "";
+    });
   }
 
-  function syncPreview() {
-    const pa = receiverInput.value.trim();
-    upiCheckIcon.style.opacity = /^[\w.\-]+@[\w.\-]+$/.test(pa) ? "1" : "0.25";
-    const detected = detectCategory(noteInput.value);
-    aiCategoryText.textContent = `AI Detected Category: ${detected.cat} (${detected.match} Match)`;
-    liveDeepLink.innerHTML = `App Deep-Link: <code>${buildDeepLink()}</code>`;
-  }
-
-  function renderRecent(filter = "") {
-    const q = filter.toLowerCase();
-    const list = q
-      ? recentPayments.filter(
-          (p) => p.merchant.toLowerCase().includes(q) || p.note.toLowerCase().includes(q) || p.status.toLowerCase().includes(q)
-        )
-      : recentPayments.slice(0, 5);
-
-    viewAllUpiBtn.textContent = `View All (${totalUpiCount})`;
-
-    if (!list.length) {
-      recentUpiList.innerHTML = `<div style="padding:18px;text-align:center;color:#9e998e;font-size:12px;">No matching UPI payments.</div>`;
-      return;
-    }
-
-    recentUpiList.innerHTML = list
-      .map((p) => {
-        const stCls =
-          p.status === "Pending" ? "upi-pending" : p.status === "Approved" ? "upi-approved" : "upi-completed";
-        return `
-        <div class="recent-upi-row">
-          <div class="rupi-left">
-            <span class="rupi-merchant">${p.merchant}</span>
-            <span class="rupi-note">${p.note}</span>
-          </div>
-          <div class="rupi-right">
-            <div class="rupi-top">
-              <span class="rupi-amt">${formatINR(p.amount)}</span>
-              <span class="upi-st-pill ${stCls}">${p.status}</span>
-            </div>
-            <span class="rupi-time">${p.time}</span>
-          </div>
-        </div>`;
-      })
-      .join("");
-  }
-
-  [receiverInput, amountInput, noteInput].forEach((el) => el.addEventListener("input", syncPreview));
-
-  document.getElementById("scanQrBtn").addEventListener("click", () => {
-    receiverInput.value = "swiggy.merchant@icici";
-    noteInput.value = "Food - Team Dinner";
-    amountInput.value = "₹650.00";
-    syncPreview();
-    showToast("QR scanned: populated swiggy.merchant@icici (demo).");
+  // Amount Preset Chips
+  amtChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      amountInput.value = `₹${Number(chip.dataset.amt).toFixed(2)}`;
+      updateSummary();
+    });
   });
 
-  document.getElementById("upiIntentForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const pa = receiverInput.value.trim();
-    const amt = Number(amountInput.value.replace(/[^0-9.]/g, ""));
-    const note = noteInput.value.trim() || "Expense";
-    const costCenter = costCenterSelect.value;
+  // App Selection
+  appRows.forEach((row) => {
+    row.addEventListener("click", () => {
+      selectedApp = row.dataset.app;
+      updateSummary();
+    });
+  });
 
-    if (!pa || !pa.includes("@")) {
-      showToast("Please enter a valid Receiver UPI ID (e.g., merchant@okaxis).");
-      receiverInput.focus();
-      return;
+  // Live Input Updates
+  [receiverInput, amountInput, noteInput].forEach((el) => {
+    el.addEventListener("input", updateSummary);
+  });
+
+  // Scan Shop QR Demo Toggle
+  document.getElementById("scanQrBtn").addEventListener("click", () => {
+    const isAnnapoorna = merchantVpa === "annapoorna@ybl";
+    if (isAnnapoorna) {
+      receiverInput.value = "teakadai.chennai@okaxis (Tea Kadai Express)";
+      amountInput.value = "₹50.00";
+      noteInput.value = "Evening Tea & Snacks";
+    } else {
+      receiverInput.value = "annapoorna@ybl (Annapoorna Tiffin Centre)";
+      amountInput.value = "₹130.00";
+      noteInput.value = "Morning Tiffin & Tea";
     }
-    if (!amt || amt <= 0) {
+    updateSummary();
+    showToast(`QR detected: ${merchantName} (${merchantVpa}).`);
+  });
+
+  // Proceed to Pay CTA
+  document.getElementById("proceedPayBtn").addEventListener("click", () => {
+    const amt = getAmountNum();
+    if (amt <= 0) {
       showToast("Please enter a valid payment amount.");
       amountInput.focus();
       return;
     }
-
-    const refId = `FINAL_2026_${txnCounter++}`;
-    txnRefCode.textContent = refId;
-    const uri = buildDeepLink();
-    const merchantName = pa.split("@")[0].replace(/[._-]/g, " ");
-    const niceMerchant = merchantName.charAt(0).toUpperCase() + merchantName.slice(1);
-
-    recentPayments.unshift({
-      id: `u-${Date.now()}`,
-      merchant: niceMerchant,
-      note: note.split(/\s*-\s*/)[0].trim() || note,
-      amount: amt,
-      status: amt <= 500 ? "Completed" : "Pending",
-      time: "Just now",
-    });
-    totalUpiCount += 1;
-    renderRecent(upiSearchInput.value.trim());
+    const note = noteInput.value.trim() || "Expense";
+    const uri = `upi://pay?pa=${encodeURIComponent(merchantVpa)}&pn=${encodeURIComponent(merchantName)}&am=${amt}&tn=${encodeURIComponent(note)}&cu=INR`;
 
     openModal(
-      "UPI Intent Ready",
+      `Launching ${selectedApp}`,
       `<p style="font-size:12.5px;color:#c8c1b4;line-height:1.55;">
-        Cost Center: <strong>${costCenter}</strong> &middot; Ref: <code>${refId}</code><br/><br/>
-        <code style="display:block;padding:9px;border-radius:7px;background:#191815;border:1px solid rgba(212,175,85,0.3);color:#f3d67d;word-break:break-all;">${uri}</code>
+        Paying <strong>${formatINR(amt)}</strong> to <strong>${merchantName}</strong><br/>
+        Project: <strong>${costCenterSelect.value}</strong> &middot; Note: <strong>${note}</strong><br/><br/>
+        <code style="display:block;padding:8px;border-radius:7px;background:#191815;border:1px solid rgba(212,175,85,0.3);color:#f3d67d;font-size:10.5px;word-break:break-all;">${uri}</code>
       </p>`,
       {
-        primaryText: "Copy Link",
+        primaryText: "Copy Deep-Link",
         secondaryText: "Close",
-        onPrimary: () => navigator.clipboard?.writeText(uri).catch(() => {}),
+        onPrimary: () => {
+          navigator.clipboard?.writeText(uri).catch(() => {});
+          showToast("UPI Intent deep-link copied!");
+        },
       }
     );
-    showToast(`Logged UPI payment (${formatINR(amt)}) to Recent UPI Intent Payments.`);
   });
 
-  upiSearchInput.addEventListener("input", (e) => renderRecent(e.target.value.trim()));
-  viewAllUpiBtn.addEventListener("click", () => {
+  // Cancel Payment
+  document.getElementById("cancelPayBtn").addEventListener("click", () => {
     window.location.href = "employee-dashboard.html";
   });
 
-  // Sidebar Navigation
+  // Sidebar Navigation (unchanged)
   document.querySelectorAll(".nav-item").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.dataset.nav;
@@ -239,7 +240,6 @@
         window.location.href = "employee-settings.html";
         return;
       }
-      showToast(`${target} screen isn't added yet. Send that screenshot whenever ready!`);
     });
   });
 
@@ -260,9 +260,8 @@
   document.getElementById("logoutBtn").addEventListener("click", doLogout);
   document.getElementById("profileMenu").addEventListener("click", doLogout);
   document.getElementById("notifBtn").addEventListener("click", () => {
-    showToast("UPI Intent engine active and ready for deep-link launch.");
+    showToast("QR & UPI Intent ready • Auto-fills amount and note.");
   });
 
-  syncPreview();
-  renderRecent();
+  updateSummary();
 })();

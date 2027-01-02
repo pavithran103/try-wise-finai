@@ -10,7 +10,6 @@
     autoNote: true,
     emailNotif: true,
     pwaPrompt: true,
-    twoFa: false,
   };
 
   let profileState = { ...DEFAULTS };
@@ -25,7 +24,6 @@
   const toggleAutoNote = document.getElementById("toggleAutoNote");
   const toggleEmailNotif = document.getElementById("toggleEmailNotif");
   const togglePwaPrompt = document.getElementById("togglePwaPrompt");
-  const toggleEmp2fa = document.getElementById("toggleEmp2fa");
   const profileSearchInput = document.getElementById("profileSearchInput");
   const toast = document.getElementById("toast");
 
@@ -87,7 +85,6 @@
     toggleAutoNote.checked = st.autoNote;
     toggleEmailNotif.checked = st.emailNotif;
     togglePwaPrompt.checked = st.pwaPrompt;
-    toggleEmp2fa.checked = st.twoFa;
   }
 
   // Load saved preferences if any
@@ -181,7 +178,6 @@
     profileState.autoNote = toggleAutoNote.checked;
     profileState.emailNotif = toggleEmailNotif.checked;
     profileState.pwaPrompt = togglePwaPrompt.checked;
-    profileState.twoFa = toggleEmp2fa.checked;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(profileState));
     } catch {}

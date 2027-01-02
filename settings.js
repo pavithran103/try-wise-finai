@@ -7,7 +7,6 @@
     currency: "INR",
     fiscalYear: "apr-mar",
     demoMode: true,
-    require2fa: true,
     sessionTimeout: true,
     emailAlerts: true,
     autoOcr: true,
@@ -21,7 +20,6 @@
   const demoModeToggle = document.getElementById("demoModeToggle");
   const demoEnvBox = document.getElementById("demoEnvBox");
   const envStatusPill = document.getElementById("envStatusPill");
-  const toggle2fa = document.getElementById("toggle2fa");
   const toggleTimeout = document.getElementById("toggleTimeout");
   const toggleEmailAlerts = document.getElementById("toggleEmailAlerts");
   const toggleOcrAuto = document.getElementById("toggleOcrAuto");
@@ -90,7 +88,6 @@
     currencySelect.value = cfg.currency;
     fiscalSelect.value = cfg.fiscalYear;
     demoModeToggle.checked = cfg.demoMode;
-    toggle2fa.checked = cfg.require2fa;
     toggleTimeout.checked = cfg.sessionTimeout;
     toggleEmailAlerts.checked = cfg.emailAlerts;
     toggleOcrAuto.checked = cfg.autoOcr;
@@ -105,7 +102,6 @@
       currency: currencySelect.value,
       fiscalYear: fiscalSelect.value,
       demoMode: demoModeToggle.checked,
-      require2fa: toggle2fa.checked,
       sessionTimeout: toggleTimeout.checked,
       emailAlerts: toggleEmailAlerts.checked,
       autoOcr: toggleOcrAuto.checked,

@@ -179,136 +179,189 @@
 
       <!-- MAIN CONTENT -->
       <main class="upi-intent-main">
-        <div class="upi-intent-grid">
-          <!-- LEFT: INITIATE UPI PAYMENT FORM -->
-          <article class="panel-card initiate-card">
-            <div>
-              <h2 class="init-title">Initiate UPI Payment</h2>
-              <p class="init-sub">Enter transaction details to launch UPI payment app</p>
+        <div class="upi-intent-grid qr-pay-grid">
+          <!-- LEFT CARD: SCAN QR & ENTER AMOUNT -->
+          <article class="panel-card qr-left-card">
+            <div class="qr-card-head">
+              <h2 class="qr-title">Scan QR &amp; Enter Amount</h2>
+              <p class="qr-sub">Quick Pay at Any Shop / Merchant</p>
             </div>
 
-            <form id="upiIntentForm" class="init-form" novalidate>
-              <div class="init-field">
-                <label for="receiverUpiInput">Receiver UPI ID</label>
-                <div class="upi-id-row">
-                  <div class="upi-input-verified">
-                    <input id="receiverUpiInput" type="text" value="merchant@okaxis" autocomplete="off" />
-                    <svg id="upiCheckIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polyline points="20 6 9 17 4 12"></polyline>
+            <div class="qr-section">
+              <span class="qr-label">Scan Shop QR</span>
+              <div class="qr-action-row">
+                <button id="scanQrBtn" class="scan-shop-btn" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="3" height="3"></rect>
+                    <line x1="20" y1="14" x2="20" y2="20"></line>
+                    <line x1="14" y1="20" x2="17" y2="20"></line>
+                  </svg>
+                  <span>Scan Shop QR Code</span>
+                </button>
+
+                <div class="verified-merchant-chip">
+                  <span class="mini-qr-thumb" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <rect x="2" y="2" width="7" height="7" rx="1"/>
+                      <rect x="15" y="2" width="7" height="7" rx="1"/>
+                      <rect x="2" y="15" width="7" height="7" rx="1"/>
+                      <rect x="4" y="4" width="3" height="3" fill="#fff"/>
+                      <rect x="17" y="4" width="3" height="3" fill="#fff"/>
+                      <rect x="4" y="17" width="3" height="3" fill="#fff"/>
+                      <rect x="12" y="12" width="3" height="3"/>
+                      <rect x="17" y="12" width="5" height="2"/>
+                      <rect x="12" y="17" width="3" height="5"/>
+                      <rect x="17" y="17" width="5" height="5"/>
                     </svg>
+                  </span>
+                  <div class="vm-copy">
+                    <strong id="vmName">Annapoorna Tiffin Centre</strong>
+                    <span>(Verified Merchant)</span>
                   </div>
-                  <button id="scanQrBtn" class="scan-qr-btn" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                      <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                      <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                      <rect x="14" y="14" width="3" height="3"></rect>
-                      <line x1="20" y1="14" x2="20" y2="20"></line>
-                      <line x1="14" y1="20" x2="17" y2="20"></line>
-                    </svg>
-                    <span>Scan QR</span>
-                  </button>
                 </div>
               </div>
+              <p class="qr-helper">Auto-detects merchant UPI ID from any GPay/PhonePe sticker</p>
+            </div>
 
-              <div class="init-field">
-                <label for="payAmountInput">Amount (₹)</label>
-                <input id="payAmountInput" type="text" value="₹300.00" autocomplete="off" />
+            <div class="qr-field">
+              <label for="receiverUpiInput">Receiver Merchant UPI</label>
+              <div class="upi-verified-wrap">
+                <input
+                  id="receiverUpiInput"
+                  type="text"
+                  value="annapoorna@ybl (Annapoorna Tiffin Centre)"
+                  autocomplete="off"
+                />
+                <span id="upiVerifiedDot" class="verified-check-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
               </div>
+            </div>
 
-              <div class="init-field">
-                <label for="payNoteInput">Payment Note (Auto-Categorized by AI)</label>
-                <input id="payNoteInput" type="text" value="Food - Client Lunch" autocomplete="off" />
+            <div class="qr-field">
+              <label for="payAmountInput">Amount (₹)</label>
+              <input id="payAmountInput" class="amount-lg-input" type="text" value="₹130.00" autocomplete="off" />
+              <div class="quick-amt-row" role="group" aria-label="Quick amount presets">
+                <button type="button" class="amt-chip" data-amt="50">₹50</button>
+                <button type="button" class="amt-chip" data-amt="100">₹100</button>
+                <button type="button" class="amt-chip is-active" data-amt="130">₹130</button>
+                <button type="button" class="amt-chip" data-amt="200">₹200</button>
               </div>
+            </div>
 
-              <div class="init-field">
-                <label for="costCenterSelect">Project / Cost Center</label>
-                <select id="costCenterSelect">
-                  <option value="Project Apollo">Project Apollo</option>
-                  <option value="Project Orion">Project Orion</option>
-                  <option value="Project Titan">Project Titan</option>
-                  <option value="Client Operations">Client Operations</option>
-                </select>
-              </div>
+            <div class="qr-field">
+              <label for="payNoteInput">Expense Note (Auto-Categorized)</label>
+              <input id="payNoteInput" type="text" value="Morning Tiffin &amp; Tea" autocomplete="off" />
+            </div>
 
-              <div id="aiCategoryPill" class="ai-detected-pill">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"></path>
-                  <path d="M19 16l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z"></path>
-                </svg>
-                <span id="aiCategoryText">AI Detected Category: Food &amp; Dining (98% Match)</span>
-              </div>
+            <div class="qr-field">
+              <label for="costCenterSelect">Project</label>
+              <select id="costCenterSelect">
+                <option value="Client Site Expense">Client Site Expense</option>
+                <option value="Project Apollo">Project Apollo</option>
+                <option value="Project Orion">Project Orion</option>
+                <option value="Project Titan">Project Titan</option>
+                <option value="Client Operations">Client Operations</option>
+              </select>
+            </div>
 
-              <button type="submit" class="pay-launch-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="6" y="3" width="10" height="18" rx="2"></rect>
-                  <path d="M16 12h5"></path>
-                  <polyline points="18.5 9.5 21 12 18.5 14.5"></polyline>
-                </svg>
-                <span>Pay via UPI Intent &rarr;</span>
-              </button>
-
-              <p class="launch-helper">Opens GPay / PhonePe / Paytm with pre-filled note</p>
-            </form>
+            <div id="aiCategoryPill" class="ai-detected-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"></path>
+                <path d="M19 16l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z"></path>
+              </svg>
+              <span id="aiCategoryText">AI Category: Food &amp; Dining (98% Match)</span>
+            </div>
           </article>
 
-          <!-- RIGHT COLUMN: LIVE PREVIEW + RECENT PAYMENTS -->
-          <div class="upi-right-col">
-            <!-- Live UPI Deep-Link Preview Card -->
-            <article class="panel-card preview-card">
-              <div class="preview-head">
-                <h2 class="preview-title">Live UPI Deep-Link Preview</h2>
-                <span class="ready-live-badge"><i class="live-dot-sm"></i>Ready</span>
-              </div>
+          <!-- RIGHT CARD: PROCEED TO PAY -->
+          <article class="panel-card proceed-card">
+            <h2 class="proceed-heading">Proceed to Pay</h2>
+            <div class="proceed-divider" aria-hidden="true"></div>
 
-              <p id="liveDeepLink" class="deep-link-str">
-                App Deep-Link: <code>upi://pay?pa=merchant@okaxis&amp;am=300&amp;tn=Food</code>
+            <div class="payable-block">
+              <p id="totalPayableText" class="payable-amount">Total Payable: ₹130.00</p>
+              <p id="payingToText" class="payable-sub">Paying to: Annapoorna Tiffin Centre &bull; annapoorna@ybl</p>
+            </div>
+
+            <div class="app-select-section">
+              <span class="app-select-label">Select UPI Payment App (Launch App)</span>
+
+              <div class="upi-apps-list" role="radiogroup" aria-label="Select UPI Payment App">
+                <button type="button" class="upi-app-row is-selected" data-app="PhonePe" role="radio" aria-checked="true">
+                  <div class="app-row-left">
+                    <span class="app-icon-tile icon-phonepe" aria-hidden="true">पे</span>
+                    <span class="app-row-name">UPI: PhonePe</span>
+                  </div>
+                  <div class="app-row-right">
+                    <span class="app-autofill-hint">Auto-fills ₹130 &amp; note</span>
+                    <span class="app-check-gold" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                  </div>
+                </button>
+
+                <button type="button" class="upi-app-row" data-app="Google Pay (GPay)" role="radio" aria-checked="false">
+                  <div class="app-row-left">
+                    <span class="app-icon-tile icon-white" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M15.8 4.4l4.1 2.4c1.2.7 1.6 2.2.9 3.4l-2.6 4.5-6.2-3.6 3.8-6.7z"/>
+                        <path fill="#34A853" d="M12 11.1l6.2 3.6-2.4 4.2c-.7 1.2-2.2 1.6-3.4.9l-4.2-2.4 3.8-6.3z"/>
+                        <path fill="#FBBC05" d="M8.2 17.4L4.1 15c-1.2-.7-1.6-2.2-.9-3.4l2.4-4.2 6.4 3.7-3.8 6.3z"/>
+                        <path fill="#EA4335" d="M5.6 7.4L8.2 3c.7-1.2 2.2-1.6 3.4-.9l4.2 2.3-3.8 6.7-6.4-3.7z"/>
+                      </svg>
+                    </span>
+                    <span class="app-row-name">UPI: Google Pay (GPay)</span>
+                  </div>
+                  <div class="app-row-right"></div>
+                </button>
+
+                <button type="button" class="upi-app-row" data-app="Paytm" role="radio" aria-checked="false">
+                  <div class="app-row-left">
+                    <span class="app-icon-tile icon-white icon-paytm" aria-hidden="true">Paytm</span>
+                    <span class="app-row-name">UPI: Paytm</span>
+                  </div>
+                  <div class="app-row-right"></div>
+                </button>
+
+                <button type="button" class="upi-app-row" data-app="BHIM / Other UPI App" role="radio" aria-checked="false">
+                  <div class="app-row-left">
+                    <span class="app-icon-tile icon-white" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <polygon points="7,3 17,12 7,21" fill="#f37920"/>
+                        <polygon points="11,3 20,12 11,21" fill="#008c45" opacity="0.88"/>
+                      </svg>
+                    </span>
+                    <span class="app-row-name">UPI: BHIM / Other UPI App</span>
+                  </div>
+                  <div class="app-row-right"></div>
+                </button>
+
+                <button type="button" class="upi-app-row is-disabled" disabled>
+                  <div class="app-row-left">
+                    <span class="app-row-name muted">UPI Lite &bull; Balance: ₹0.00 (Insufficient balance)</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="proceed-cta-wrap">
+              <button id="proceedPayBtn" class="proceed-gold-btn" type="button">
+                <span id="proceedPayBtnText">Proceed to Pay ₹130.00 &rarr;</span>
+              </button>
+              <p id="proceedHint" class="proceed-hint">
+                On tapping Pay, PhonePe will open with pre-filled amount ₹130 and note.
               </p>
-
-              <!-- 3-Step Flow -->
-              <div class="upi-steps-flow">
-                <div class="flow-step">
-                  <span class="step-num">1.</span>
-                  <span class="step-label">Enter Note</span>
-                </div>
-                <span class="flow-connector" aria-hidden="true"></span>
-                <div class="flow-step">
-                  <span class="step-num">2.</span>
-                  <span class="step-label">Pay in<br />GPay/PhonePe</span>
-                </div>
-                <span class="flow-connector" aria-hidden="true"></span>
-                <div class="flow-step">
-                  <span class="step-num">3.</span>
-                  <span class="step-label">Auto-Saved<br />to Tracker</span>
-                </div>
-              </div>
-
-              <div class="txn-ref-pill">
-                txnRef: <span id="txnRefCode">FINAL_2026_1042</span>
-              </div>
-
-              <p class="invoke-status">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <line x1="12" y1="8" x2="12" y2="12"></line>
-                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                </svg>
-                <span>Status: Ready to invoke deep link on mobile</span>
-              </p>
-            </article>
-
-            <!-- Recent UPI Intent Payments Card -->
-            <article class="panel-card recent-upi-card">
-              <div class="recent-upi-head">
-                <h2 class="preview-title">Recent UPI Intent Payments</h2>
-                <button id="viewAllUpiBtn" class="view-all-link" type="button">View All (12)</button>
-              </div>
-
-              <div id="recentUpiList" class="recent-upi-list">
-                <!-- Populated cleanly via JS -->
-              </div>
-            </article>
-          </div>
+              <button id="cancelPayBtn" class="cancel-pay-link" type="button">Cancel Payment</button>
+            </div>
+          </article>
         </div>
       </main>
     </div>

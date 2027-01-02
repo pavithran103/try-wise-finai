@@ -185,14 +185,24 @@
         <div class="ocr-grid">
           <!-- LEFT: UPLOAD / CAPTURE RECEIPT -->
           <article class="panel-card ocr-left-card">
-            <div>
-              <h2 class="ocr-card-title">Upload / Capture Receipt</h2>
-              <p class="ocr-card-sub">Upload receipt image or document to scan</p>
+            <div class="ocr-card-head-row">
+              <div>
+                <h2 class="ocr-card-title">Upload / Capture Receipt</h2>
+                <p class="ocr-card-sub">Upload a sharp receipt image for Fin AI strict clarity audit &amp; OCR</p>
+              </div>
+              <button id="apiKeyBtn" class="key-config-btn" type="button" title="Configure Google AI Studio API Key">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="8" cy="15" r="4"></circle>
+                  <line x1="10.85" y1="12.15" x2="19" y2="4"></line>
+                  <line x1="15" y1="8" x2="18" y2="11"></line>
+                </svg>
+                <span id="apiKeyStatusLabel">Set API Key</span>
+              </button>
             </div>
 
             <!-- Drag & Drop Zone -->
             <div id="dropZone" class="ocr-dropzone">
-              <input id="receiptFileInput" type="file" accept="image/*,.pdf" hidden />
+              <input id="receiptFileInput" type="file" accept="image/jpeg,image/png,image/webp" hidden />
               <div class="drop-cam-icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 21v-6a3 3 0 0 1 3-3h6"></path>
@@ -203,7 +213,7 @@
                   <circle cx="32" cy="34" r="5"></circle>
                 </svg>
               </div>
-              <p class="drop-hint">Drag &amp; drop receipt image (JPG, PNG, PDF)</p>
+              <p class="drop-hint">Drag &amp; drop receipt image (JPG, PNG, WEBP)</p>
 
               <div class="drop-btns">
                 <button id="takePhotoBtn" class="drop-btn-gold" type="button">
@@ -228,33 +238,35 @@
             <div class="preview-box">
               <div class="preview-box-head">
                 <span class="preview-box-title">Receipt Preview</span>
-                <span id="ocrConfidencePill" class="ocr-ready-pill">AI OCR Ready &bull; 98% Confidence</span>
+                <span id="ocrConfidencePill" class="ocr-idle-pill">Awaiting Receipt</span>
               </div>
 
               <div id="previewStage" class="preview-stage">
-                <!-- Sample Thermal Receipt (replaced if user uploads a real image) -->
-                <div id="sampleReceipt" class="thermal-receipt">
-                  <div class="rcpt-brand">SARAVANA BHAVAN</div>
-                  <div class="rcpt-addr">140, North Usman Road, T. Nagar<br />Chennai - 600017</div>
-                  <div class="rcpt-scan-frame">
-                    <div class="rcpt-meta">
-                      <span>Bill #SB-4021</span>
-                      <span>Dec 27, 2026</span>
-                    </div>
-                    <div class="rcpt-line"><span>Mini Tiffin x2</span><span>520.00</span></div>
-                    <div class="rcpt-line"><span>Ghee Roast Dosa x2</span><span>380.00</span></div>
-                    <div class="rcpt-line"><span>Filter Coffee x4</span><span>200.00</span></div>
-                    <div class="rcpt-line"><span>GST (5%) &amp; Pack</span><span>150.00</span></div>
-                    <div class="rcpt-total"><span>Total</span><strong>₹1,250.00</strong></div>
-                  </div>
-                  <div class="rcpt-foot">Thank you! Visit again.</div>
+                <div id="emptyPreviewState" class="empty-preview-state">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                  <p>No receipt uploaded yet.<br />Upload a clear printed bill to begin strict Fin AI audit.</p>
                 </div>
 
                 <img id="uploadedPreviewImg" class="uploaded-preview-img hidden" alt="Uploaded receipt preview" />
-                <div id="scanBeam" class="scan-beam hidden" aria-hidden="true"></div>
+
+                <!-- Gold Loading Spinner Overlay -->
+                <div id="ocrSpinnerOverlay" class="ocr-spinner-overlay hidden" role="status" aria-live="polite">
+                  <div class="gold-spinner" aria-hidden="true"></div>
+                  <p>Fin AI is verifying receipt clarity &amp; reading characters...</p>
+                </div>
               </div>
 
-              <p id="previewFileCaption" class="preview-caption">saravana_bhavan_bill_27dec.jpg &bull; 240 KB</p>
+              <p id="previewFileCaption" class="preview-caption">Supported: JPG, PNG, WEBP</p>
+
+              <!-- Strict Rejection / Error Alert Banner -->
+              <div id="ocrAlertBanner" class="ocr-alert-banner hidden" role="alert">
+                <span id="ocrAlertText">Reupload your photo, it's not clear</span>
+                <button id="bannerRetakeBtn" class="banner-retake-btn" type="button">Clear / Retake</button>
+              </div>
             </div>
           </article>
 
@@ -262,23 +274,23 @@
           <article class="panel-card ocr-right-card">
             <div>
               <h2 class="ocr-card-title">AI Extracted Details</h2>
-              <p class="ocr-card-sub">Review and edit information recognized by AI OCR</p>
+              <p class="ocr-card-sub">Review and edit information recognized by Fin AI Vision</p>
             </div>
 
             <form id="ocrClaimForm" class="extracted-form" novalidate>
               <div class="ext-field">
                 <label for="extMerchant">Merchant / Vendor</label>
-                <input id="extMerchant" type="text" value="Saravana Bhavan" />
+                <input id="extMerchant" type="text" placeholder="Extracted automatically after verification" />
               </div>
 
               <div class="ext-field">
                 <label for="extDate">Date</label>
-                <input id="extDate" type="text" value="Dec 27, 2026" />
+                <input id="extDate" type="text" placeholder="YYYY-MM-DD" />
               </div>
 
               <div class="ext-field">
                 <label for="extAmount">Total Amount (₹)</label>
-                <input id="extAmount" type="text" value="₹1,250.00" />
+                <input id="extAmount" type="text" placeholder="0.00" />
               </div>
 
               <div class="ext-field">
@@ -287,10 +299,11 @@
                   <select id="extCategory">
                     <option value="Food & Dining">Food &amp; Dining</option>
                     <option value="Travel & Transport">Travel &amp; Transport</option>
-                    <option value="Cloud & SaaS">Cloud &amp; SaaS</option>
+                    <option value="Cloud / SaaS">Cloud / SaaS</option>
                     <option value="Office Supplies">Office Supplies</option>
+                    <option value="Other">Other</option>
                   </select>
-                  <span id="aiMatchBadge" class="inline-ai-badge">AI 98% Match</span>
+                  <span id="aiMatchBadge" class="inline-ai-badge hidden">AI Match</span>
                 </div>
               </div>
 
@@ -305,8 +318,8 @@
               </div>
 
               <div class="ext-field">
-                <label for="extNotes">Notes</label>
-                <input id="extNotes" type="text" value="Client Lunch" />
+                <label for="extNotes">Notes / Items Detected</label>
+                <input id="extNotes" type="text" placeholder="Detected line items will appear here" />
               </div>
 
               <div class="ocr-form-actions">
@@ -320,7 +333,7 @@
                   <span>Clear / Retake</span>
                 </button>
 
-                <button type="submit" class="submit-claim-btn">
+                <button id="submitClaimBtn" type="submit" class="submit-claim-btn" disabled>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="9"></circle>
                     <polyline points="8.5 12.2 11 14.8 15.8 9.6"></polyline>
