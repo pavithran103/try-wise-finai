@@ -334,7 +334,7 @@
         window.location.href = "reports-export.html";
         return;
       }
-      if (btn.dataset.nav === "System Settings" || btn.dataset.nav === "Settings") {
+      if (btn.dataset.nav === "Settings") {
         window.location.href = "settings.html";
         return;
       }

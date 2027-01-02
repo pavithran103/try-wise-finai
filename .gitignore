@@ -1,0 +1,26 @@
+# Environment variables & API keys (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+.vite/
+
+# Local uploaded receipts / user data / backups
+uploads/
+receipts-local/
+*.sqlite
+*.db
+*.log
+*.pem
+*.key
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

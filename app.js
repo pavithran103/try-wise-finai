@@ -21,7 +21,6 @@
   const loginForm = document.getElementById("loginForm");
   const formMessage = document.getElementById("formMessage");
   const forgotBtn = document.getElementById("forgotBtn");
-  const ssoBtn = document.getElementById("ssoBtn");
 
   // Modal controls
   const modalBackdrop = document.getElementById("modalBackdrop");
@@ -340,16 +339,6 @@
       });
     });
   });
-
-  if (ssoBtn) {
-    ssoBtn.addEventListener("click", () => {
-      openModal(
-        "Corporate SSO / Google",
-        "Single Sign-On is ready for integration with Google Workspace / Enterprise OAuth. Connect your OAuth client ID in the backend to enable instant sign-in.",
-        "Close"
-      );
-    });
-  }
 
   /* ----------------------------------------
      5. Subtle Floating Gold Particles (Left)
